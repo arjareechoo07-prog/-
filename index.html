@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ตำนานนักล่าโวหาร | ผจญภัยพิชิตภาพพจน์ ม.6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#FFF8EE;
+  --paper-2:#FCEEDA;
+  --ink:#3B2A22;
+  --ink-soft:#7A6656;
+  --coral:#FF6F91;
+  --coral-dark:#E14F73;
+  --mint:#31C08E;
+  --mint-dark:#1F9C71;
+  --sun:#FFB627;
+  --sun-dark:#E19A11;
+  --grape:#8B6FD6;
+  --grape-dark:#6C4FC0;
+  --sky:#3DAFD6;
+  --sky-dark:#2A8BAE;
+  --danger:#FF5B52;
+  --danger-dark:#D53F37;
+  --line: rgba(59,42,34,0.14);
+  --shadow: 0 10px 28px rgba(59,42,34,0.15);
+  --radius: 24px;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Sarabun', sans-serif;
+  font-size:16px;
+  background:
+    radial-gradient(circle at 12% 6%, #FFE9CE 0%, transparent 42%),
+    radial-gradient(circle at 92% 88%, #FFDCE6 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, #EAF7F1 0%, transparent 60%),
+    var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display,button,.tab,.pill,.node b,.term,.score-chip,.qno,.lbl,.rankname,.brand{font-family:'Mali', cursive;}
+
+.paper-fiber{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+  background-image:repeating-linear-gradient(115deg, rgba(59,42,34,0.015) 0px, rgba(59,42,34,0.015) 1px, transparent 1px, transparent 8px);}
+
+/* ---------- ambient floating blobs (modern touch) ---------- */
+.blob-layer{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.blob{position:absolute; border-radius:50%; filter:blur(46px); opacity:.32; animation:blobDrift 16s ease-in-out infinite;}
+.blob.b1{width:260px; height:260px; background:var(--coral); top:-60px; left:-70px; animation-duration:18s;}
+.blob.b2{width:220px; height:220px; background:var(--sky); bottom:60px; right:-80px; animation-duration:14s; animation-delay:-4s;}
+.blob.b3{width:190px; height:190px; background:var(--sun); top:38%; left:60%; animation-duration:20s; animation-delay:-9s;}
+.blob.b4{width:170px; height:170px; background:var(--mint); bottom:-60px; left:20%; animation-duration:15s; animation-delay:-6s;}
+.blob.b5{width:150px; height:150px; background:var(--grape); top:14%; right:6%; animation-duration:17s; animation-delay:-2s; opacity:.24;}
+.blob.b6{width:200px; height:200px; background:var(--coral); bottom:22%; left:-60px; animation-duration:19s; animation-delay:-11s; opacity:.22;}
+@keyframes blobDrift{0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(24px,-18px) scale(1.08);} 66%{transform:translate(-18px,16px) scale(0.94);}}
+
+/* ---------- floating pastel bubbles (generated via JS) ---------- */
+.bubble-layer{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.bubble{position:absolute; bottom:-60px; border-radius:50%; opacity:.5; animation-name:bubbleRise; animation-timing-function:ease-in;
+  animation-iteration-count:infinite; box-shadow:inset -4px -4px 8px rgba(255,255,255,0.35), inset 3px 3px 6px rgba(59,42,34,0.05);}
+@keyframes bubbleRise{
+  0%{transform:translate(0,0) scale(1); opacity:0;}
+  8%{opacity:.55;}
+  50%{transform:translate(var(--drift,20px), -55vh) scale(1.05);}
+  92%{opacity:.35;}
+  100%{transform:translate(calc(var(--drift,20px) * 2), -112vh) scale(0.9); opacity:0;}
+}
+
+/* ---------- confetti ---------- */
+.confetti-piece{position:fixed; top:-20px; z-index:95; pointer-events:none; border-radius:3px; will-change:transform,opacity;
+  animation-name:confettiFall; animation-timing-function:cubic-bezier(.35,0,.65,1); animation-fill-mode:forwards;}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(105vh) rotate(540deg); opacity:0;}
+}
+
+/* ---------- feedback flash overlay ---------- */
+.feedback-flash{position:fixed; inset:0; z-index:60; pointer-events:none; opacity:0;}
+.feedback-flash.good{background:radial-gradient(circle at 50% 40%, rgba(49,192,142,0.25), transparent 65%); animation:flashPop .5s ease;}
+.feedback-flash.bad{background:radial-gradient(circle at 50% 40%, rgba(255,91,82,0.22), transparent 65%); animation:flashPop .5s ease;}
+@keyframes flashPop{0%{opacity:0;} 25%{opacity:1;} 100%{opacity:0;}}
+.shake-screen{animation:screenShake .35s;}
+@keyframes screenShake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(5px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(3px);}}
+
+#app{position:relative; z-index:1; max-width:520px; margin:0 auto; min-height:100vh; padding:0 0 40px;}
+
+.screen{display:none; animation:fadeIn .45s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(10px) scale(.99);} to{opacity:1; transform:translateY(0) scale(1);}}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:14px 16px; position:sticky; top:0; z-index:20;
+  background:rgba(255,248,238,0.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(59,42,34,0.06);}
+.topbar .brand{display:flex; align-items:center; gap:8px; font-weight:700; font-size:17px; color:var(--ink-soft);}
+.topbar .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px rgba(255,111,145,0.18);}
+.iconbtn{width:42px; height:42px; border-radius:50%; border:2px solid var(--line); background:var(--paper-2);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; color:var(--ink-soft); transition:.2s;}
+.iconbtn:active{transform:scale(0.9);}
+.iconbtn.gold{border-color:var(--sun); background:#FFF3DA;}
+
+/* ---------- backpack fab ---------- */
+.backpack-fab{position:relative; width:46px; height:46px; border-radius:50%; background:linear-gradient(160deg,#fff,#FCEEDA);
+  border:2px solid var(--sun); display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer;
+  box-shadow:0 6px 14px rgba(224,154,17,0.28);}
+.backpack-fab .badge-count{position:absolute; top:-6px; right:-6px; background:var(--coral); color:#fff; font-size:11px; font-weight:700;
+  min-width:19px; height:19px; border-radius:999px; display:flex; align-items:center; justify-content:center; border:2px solid var(--paper); padding:0 3px;}
+
+/* ---------- mascot bubble ---------- */
+.mascot-row{display:flex; align-items:flex-start; gap:10px; padding:0 20px 14px;}
+.mascot-avatar{font-size:34px; line-height:1; filter:drop-shadow(0 4px 6px rgba(59,42,34,0.18)); flex-shrink:0; margin-top:2px; animation:mascotBob 2.6s ease-in-out infinite;}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-4px) rotate(-4deg);}}
+.mascot-bubble{background:rgba(255,255,255,0.85); backdrop-filter:blur(6px); border:2px solid var(--line); border-radius:18px 18px 18px 4px; padding:10px 14px;
+  font-size:14.5px; line-height:1.55; color:var(--ink-soft); box-shadow:0 4px 10px rgba(59,42,34,0.06); position:relative;}
+
+/* ---------- brush divider ---------- */
+.brush-divider{width:100%; height:14px; margin:6px 0 18px;}
+
+/* ---------- hero / start screen ---------- */
+.hero{padding:8px 20px 0;}
+.hero-badge{display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:13.5px; letter-spacing:.3px;
+  color:var(--coral-dark); background:#FFE3EA; padding:7px 15px; border-radius:999px; border:1.5px solid rgba(255,111,145,0.3);}
+.hero h1{font-size:36px; line-height:1.2; margin:16px 0 6px; font-weight:700; color:var(--ink);}
+.hero h1 .accent{background:linear-gradient(100deg, var(--coral), var(--grape) 60%, var(--sky)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lead{font-size:16px; color:var(--ink-soft); line-height:1.7; margin:0 0 20px;}
+
+.seal-art{position:relative; width:100%; aspect-ratio:16/10; border-radius:var(--radius);
+  background:linear-gradient(135deg, #FFE3B8 0%, #FFD1E0 55%, #D6E9FF 100%);
+  border:2px solid var(--line); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center;
+  overflow:hidden; margin-bottom:18px;}
+.seal-art .ring{width:132px; height:132px; border-radius:50%; border:4px solid var(--coral); display:flex; align-items:center; justify-content:center;
+  font-weight:700; color:var(--coral-dark); font-size:17px; text-align:center; background:rgba(255,255,255,0.55); line-height:1.35;
+  box-shadow:0 8px 20px rgba(255,111,145,0.3); animation:sealPulse 3.2s ease-in-out infinite;}
+@keyframes sealPulse{0%,100%{transform:scale(1) rotate(-4deg);} 50%{transform:scale(1.05) rotate(2deg);}}
+.float-emoji{position:absolute; font-size:26px; animation:floaty 3.6s ease-in-out infinite;}
+.float-emoji.e1{top:10%; left:8%; animation-delay:0s;}
+.float-emoji.e2{bottom:12%; right:10%; animation-delay:1.1s;}
+.float-emoji.e3{top:14%; right:14%; animation-delay:.5s; font-size:20px;}
+@keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-9px);}}
+
+.btn{position:relative; overflow:hidden; font-weight:700; font-size:18px; letter-spacing:.2px; border:none; border-radius:18px; padding:16px 20px; width:100%;
+  display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; color:#fff; background:var(--coral);
+  box-shadow:0 8px 0 var(--coral-dark), 0 12px 22px rgba(255,111,145,0.28); transition:transform .12s, box-shadow .12s;}
+.btn::after{content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent); transform:skewX(-20deg);
+  animation:shine 3.2s ease-in-out infinite;}
+@keyframes shine{0%{left:-60%;} 45%{left:130%;} 100%{left:130%;}}
+.btn:active{transform:translateY(4px); box-shadow:0 4px 0 var(--coral-dark), 0 6px 14px rgba(255,111,145,0.22);}
+.btn.secondary{background:var(--paper-2); color:var(--ink); box-shadow:0 8px 0 #E4CFA6, 0 10px 18px rgba(59,42,34,0.08);}
+.btn.secondary:active{box-shadow:0 4px 0 #E4CFA6;}
+.btn.mint{background:var(--mint); box-shadow:0 8px 0 var(--mint-dark), 0 12px 22px rgba(49,192,142,0.28);}
+.btn.mint:active{box-shadow:0 4px 0 var(--mint-dark);}
+.btn.sky{background:var(--sky); box-shadow:0 8px 0 var(--sky-dark), 0 12px 22px rgba(61,175,214,0.28);}
+.btn.sky:active{box-shadow:0 4px 0 var(--sky-dark);}
+.btn.grape{background:var(--grape); box-shadow:0 8px 0 var(--grape-dark), 0 12px 22px rgba(139,111,214,0.28);}
+.btn.grape:active{box-shadow:0 4px 0 var(--grape-dark);}
+.btn.gold{background:var(--sun); box-shadow:0 8px 0 var(--sun-dark), 0 12px 22px rgba(255,182,39,0.3);}
+.btn.gold:active{box-shadow:0 4px 0 var(--sun-dark);}
+.btn.ghost{background:transparent; color:var(--ink-soft); box-shadow:none; border:2px dashed var(--line);}
+.btn.ghost::after{display:none;}
+.btn.secondary::after{display:none;}
+.btn[disabled]{opacity:.4; pointer-events:none;}
+.btn[disabled]::after{display:none;}
+
+.hero-foot{display:flex; gap:10px; margin-top:18px; padding-bottom:4px;}
+.stat-chip{flex:1; background:rgba(255,255,255,0.55); backdrop-filter:blur(6px); border:1.5px solid var(--line); border-radius:16px; padding:11px 6px; text-align:center; transition:.2s;}
+.stat-chip b{display:block; font-size:20px; color:var(--ink); font-weight:700;}
+.stat-chip span{font-size:11.5px; color:var(--ink-soft);}
+
+.credit-card{display:flex; align-items:center; gap:12px; background:var(--paper-2); border:1.5px solid var(--line);
+  border-radius:18px; padding:13px 15px; margin-top:18px;}
+.credit-card .avatar{width:44px; height:44px; border-radius:50%; background:linear-gradient(160deg,var(--grape),var(--coral));
+  display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff; flex-shrink:0;}
+.credit-card .txt b{display:block; font-size:15px; font-weight:700;}
+.credit-card .txt span{font-size:12px; color:var(--ink-soft); line-height:1.5; display:block;}
+
+/* ---------- journey map ---------- */
+.map-wrap{padding:0 20px 10px;}
+.map-title{font-size:24px; font-weight:700; margin:2px 0 4px;}
+.map-sub{font-size:14px; color:var(--ink-soft); margin:0 0 18px;}
+.journey{position:relative; padding-left:4px;}
+.journey .rail{position:absolute; left:31px; top:16px; bottom:16px; width:3px;
+  background:repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 16px);}
+.node{position:relative; display:flex; align-items:center; gap:16px; padding:12px 6px; cursor:pointer; transition:.2s;}
+.node:active{transform:scale(.98);}
+.node .circle{width:64px; height:64px; min-width:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:27px; border:3px solid var(--line); background:var(--paper-2); position:relative; z-index:2; transition:.2s;}
+.node.unlocked .circle{border-color:var(--coral); background:#fff; box-shadow:0 6px 16px rgba(255,111,145,0.25); animation:nodeGlow 2.4s ease-in-out infinite;}
+@keyframes nodeGlow{0%,100%{box-shadow:0 6px 16px rgba(255,111,145,0.25), 0 0 0 0 rgba(255,111,145,0.4);} 50%{box-shadow:0 6px 16px rgba(255,111,145,0.25), 0 0 0 9px rgba(255,111,145,0);}}
+.node.done .circle{background:var(--mint); border-color:var(--mint-dark); color:#fff;}
+.node.locked{opacity:.5; pointer-events:none;}
+.node .meta b{display:block; font-size:18px; font-weight:700;}
+.node .meta span{font-size:12.5px; color:var(--ink-soft);}
+.node .chev{margin-left:auto; font-size:22px; color:var(--ink-soft);}
+.node.done .meta b{color:var(--mint-dark);}
+.badge-star{position:absolute; top:-4px; right:-2px; background:var(--sun); color:#fff; font-size:11px; font-weight:700; width:22px; height:22px;
+  border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--paper); z-index:3;}
+
+/* ---------- generic content ---------- */
+.content{padding:2px 20px 30px;}
+.quest-banner{background:linear-gradient(120deg, #fff 0%, var(--paper-2) 100%); border:1.5px solid var(--line); border-radius:18px;
+  padding:14px 16px; margin-bottom:16px; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.quest-banner b{color:var(--ink); font-size:15px; display:block; margin-bottom:2px;}
+.progress-track{height:9px; background:var(--paper-2); border-radius:999px; overflow:hidden; margin:14px 0 20px; border:1px solid var(--line);}
+.progress-fill{height:100%; border-radius:999px; background:var(--coral); transition:width .35s ease;}
+
+/* ---------- tabs ---------- */
+.tabbar{display:flex; gap:8px; margin-bottom:14px;}
+.tab{flex:1; text-align:center; padding:11px; border-radius:14px; font-weight:600; font-size:14.5px; background:var(--paper-2);
+  border:1.5px solid var(--line); cursor:pointer; color:var(--ink-soft);}
+.tab.active{background:var(--grape); color:#fff; border-color:var(--grape-dark);}
+
+/* ---------- flashcards ---------- */
+.mem-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; font-size:13px; color:var(--ink-soft);}
+.mem-row b{color:var(--ink);}
+.card-stage{perspective:1400px; height:350px; margin-bottom:16px;}
+.flip-card{width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.4,.2,.2,1); cursor:pointer;}
+.flip-card.flipped{transform:rotateY(180deg);}
+.face{position:absolute; inset:0; border-radius:var(--radius); backface-visibility:hidden; padding:26px 24px;
+  display:flex; flex-direction:column; justify-content:center; box-shadow:var(--shadow); border:2px solid var(--line);}
+.face.front{background:linear-gradient(160deg, #fff 0%, var(--paper-2) 100%); align-items:center; text-align:center;}
+.face.front .term{font-weight:700; font-size:32px; color:var(--ink);}
+.face.front .eng{font-size:13.5px; color:var(--ink-soft); margin-top:8px; letter-spacing:.3px; font-family:'Sarabun';}
+.face.front .tap-hint{position:absolute; bottom:20px; left:0; right:0; text-align:center; font-size:13px; color:var(--ink-soft);}
+.face.back{background:var(--grape); color:#fff; transform:rotateY(180deg);}
+.face.back .lbl{font-weight:700; font-size:13px; letter-spacing:1px; opacity:.8; text-transform:uppercase;}
+.face.back .def{font-size:15.5px; line-height:1.65; margin:8px 0 14px; font-family:'Sarabun';}
+.face.back .example{background:rgba(255,255,255,0.16); border-radius:14px; padding:12px 14px; font-size:14.5px; line-height:1.6;
+  border-left:3px solid #fff; font-family:'Sarabun';}
+.face.back .example i{opacity:.8; font-style:normal; font-size:12px; display:block; margin-bottom:4px; font-family:'Mali';}
+
+.card-nav{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.card-nav .navbtn{width:54px; height:54px; border-radius:50%; border:2px solid var(--line); background:#fff; font-size:22px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink); box-shadow:0 4px 10px rgba(59,42,34,0.08);}
+.dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:180px;}
+.dots span{width:8px; height:8px; border-radius:50%; background:var(--line);}
+.dots span.on{background:var(--grape);}
+.dots span.seen{background:#C9BCEF;}
+
+/* ---------- question cards ---------- */
+.qcard{background:#fff; border-radius:var(--radius); border:2px solid var(--line); box-shadow:var(--shadow); padding:24px 22px; margin-bottom:16px;}
+.qcard .qno{font-weight:700; font-size:14px; color:var(--sky-dark); letter-spacing:.3px; margin-bottom:10px;}
+.qcard .qtext{font-size:17.5px; line-height:1.65; font-weight:500; font-family:'Sarabun';}
+.qcard .qtext .quote{color:var(--coral-dark); font-weight:700;}
+.hint-box{margin-top:12px; background:#FFF3DA; border:1.5px dashed var(--sun); border-radius:12px; padding:10px 13px;
+  font-size:13.5px; color:#8A6300; display:none; font-family:'Sarabun';}
+.hint-box.show{display:block; animation:fadeIn .25s ease;}
+
+.tf-row{display:flex; gap:12px;}
+.tf-btn{flex:1; padding:18px; border-radius:18px; border:2.5px solid var(--line); background:#fff; font-weight:700; font-size:18px;
+  cursor:pointer; color:var(--ink-soft); transition:.15s;}
+.tf-btn.true-btn:active{background:#E4F7EF;}
+.tf-btn.false-btn:active{background:#FFEBEA;}
+.tf-btn.correct{background:var(--mint); border-color:var(--mint-dark); color:#fff;}
+.tf-btn.wrong{background:var(--danger); border-color:var(--danger-dark); color:#fff;}
+.tf-btn[disabled]{pointer-events:none;}
+
+.choice-list{display:flex; flex-direction:column; gap:10px;}
+.choice{text-align:left; padding:15px 16px; border-radius:16px; border:2.5px solid var(--line); background:#fff; font-size:15.5px;
+  cursor:pointer; display:flex; align-items:center; gap:12px; transition:.15s; font-family:'Sarabun';}
+.choice .num{width:28px; height:28px; min-width:28px; border-radius:50%; background:var(--paper-2); display:flex; align-items:center;
+  justify-content:center; font-weight:700; font-size:13px; font-family:'Mali'; color:var(--ink);}
+.choice.correct{background:var(--mint); border-color:var(--mint-dark); color:#fff;}
+.choice.correct .num{background:rgba(255,255,255,0.28); color:#fff;}
+.choice.wrong{background:var(--danger); border-color:var(--danger-dark); color:#fff;}
+.choice.wrong .num{background:rgba(255,255,255,0.28); color:#fff;}
+.choice.removed{opacity:.25; text-decoration:line-through; pointer-events:none;}
+.choice[disabled]{pointer-events:none;}
+
+.explain-box{margin-top:16px; background:var(--paper-2); border-left:4px solid var(--sun); border-radius:14px; padding:14px 16px;
+  font-size:14.5px; line-height:1.6; color:var(--ink); display:none; font-family:'Sarabun';}
+.explain-box.show{display:block; animation:fadeIn .3s ease;}
+.explain-box b{color:var(--coral-dark);}
+
+.hearts{display:flex; gap:5px; align-items:center;}
+.heart{font-size:19px;}
+.heart.lost{opacity:.25; filter:grayscale(1);}
+
+.timerbar{height:7px; border-radius:999px; background:var(--paper-2); overflow:hidden; margin-bottom:14px; border:1px solid var(--line);}
+.timerfill{height:100%; background:var(--sun); width:100%; transition:width 1s linear;}
+.timerfill.danger{background:var(--danger);}
+
+.status-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:8px;}
+.score-chip{font-weight:700; font-size:14.5px; background:#fff; border:1.5px solid var(--line); padding:7px 13px; border-radius:999px;
+  display:flex; align-items:center; gap:6px;}
+
+/* power bar under question (contextual power buttons) */
+.power-row{display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap;}
+.power-pill{flex:1; min-width:70px; background:#fff; border:2px solid var(--line); border-radius:14px; padding:9px 6px; text-align:center;
+  cursor:pointer; font-size:11.5px; color:var(--ink-soft); position:relative; transition:.15s;}
+.power-pill .ic{font-size:20px; display:block; margin-bottom:2px;}
+.power-pill .ct{position:absolute; top:-6px; right:-6px; background:var(--sun); color:#fff; font-size:10px; font-weight:700; width:18px; height:18px;
+  border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--paper); font-family:'Mali';}
+.power-pill[disabled]{opacity:.35; pointer-events:none;}
+.power-pill:active{transform:scale(.94);}
+
+/* ---------- matching stage ---------- */
+.match-cols{display:flex; gap:12px;}
+.match-col{flex:1; display:flex; flex-direction:column; gap:10px;}
+.match-item{background:#fff; border:2.5px solid var(--line); border-radius:16px; padding:13px 12px; font-size:13.5px; cursor:pointer;
+  line-height:1.5; transition:.15s; min-height:66px; display:flex; align-items:center; font-family:'Sarabun';}
+.match-item.term{font-family:'Mali'; font-weight:700; font-size:15.5px; justify-content:center; text-align:center;}
+.match-item.selected{border-color:var(--sky); background:#E7F5FA; box-shadow:0 0 0 3px rgba(61,175,214,0.2);}
+.match-item.matched{border-color:var(--mint); background:#E9F8F1; color:var(--mint-dark); cursor:default;}
+.match-item.glow{border-color:var(--sun); box-shadow:0 0 0 4px rgba(255,182,39,0.35); animation:glowPulse 1s ease-in-out infinite;}
+.match-item.shake{animation:shake .4s;}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 4px rgba(255,182,39,0.35);} 50%{box-shadow:0 0 0 8px rgba(255,182,39,0.15);}}
+@keyframes shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);}}
+.combo-chip{display:inline-flex; align-items:center; gap:6px; background:#FFF3DA; border:1.5px solid var(--sun); border-radius:999px;
+  padding:6px 13px; font-size:12.5px; font-weight:700; color:#8A6300; margin-bottom:12px;}
+
+/* ---------- backpack modal ---------- */
+.modal-overlay{position:fixed; inset:0; background:rgba(59,42,34,0.5); z-index:80; display:none; align-items:flex-end; justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal-sheet{background:var(--paper); width:100%; max-width:520px; border-radius:26px 26px 0 0; padding:20px 20px 28px;
+  max-height:82vh; overflow-y:auto; box-shadow:0 -10px 30px rgba(0,0,0,0.25); animation:sheetUp .3s ease;}
+@keyframes sheetUp{from{transform:translateY(30px); opacity:.6;} to{transform:translateY(0); opacity:1;}}
+.modal-handle{width:44px; height:5px; border-radius:999px; background:var(--line); margin:0 auto 14px;}
+.modal-title{font-size:21px; font-weight:700; margin:0 0 4px; display:flex; align-items:center; gap:8px;}
+.modal-sub{font-size:13px; color:var(--ink-soft); margin:0 0 16px; font-family:'Sarabun';}
+.pcard{display:flex; align-items:center; gap:13px; background:#fff; border:2px solid var(--line); border-radius:18px; padding:13px 14px; margin-bottom:10px;}
+.pcard .ic{font-size:28px; width:44px; text-align:center; flex-shrink:0;}
+.pcard .info b{display:block; font-size:15.5px; font-weight:700;}
+.pcard .info span{font-size:12px; color:var(--ink-soft); line-height:1.5; font-family:'Sarabun';}
+.pcard .use-btn{margin-left:auto; background:var(--coral); color:#fff; border:none; border-radius:12px; padding:9px 14px;
+  font-weight:700; font-size:13.5px; cursor:pointer; flex-shrink:0; font-family:'Mali';}
+.pcard .use-btn[disabled]{background:var(--line); color:var(--ink-soft); pointer-events:none;}
+.pcard .count-badge{background:var(--paper-2); border-radius:999px; padding:4px 10px; font-weight:700; font-size:13px; margin-left:auto; flex-shrink:0;}
+
+/* how to play modal specifics */
+.howto-section{margin-bottom:18px;}
+.howto-section h3{font-size:17px; margin:0 0 8px; display:flex; align-items:center; gap:8px;}
+.howto-section p{font-size:13.5px; color:var(--ink-soft); line-height:1.7; margin:0; font-family:'Sarabun';}
+.howto-stage{display:flex; gap:10px; align-items:flex-start; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:8px;}
+.howto-stage .ic{font-size:22px;}
+.howto-stage b{display:block; font-size:14.5px;}
+.howto-stage span{font-size:12.5px; color:var(--ink-soft); font-family:'Sarabun'; line-height:1.5;}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:90;
+  background:var(--ink); color:#fff; font-weight:600; font-size:14.5px; padding:13px 22px; border-radius:999px; opacity:0;
+  transition:.3s; pointer-events:none; white-space:nowrap; box-shadow:0 10px 24px rgba(0,0,0,0.25);}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast.treasure{background:linear-gradient(120deg, var(--sun), var(--coral)); }
+
+/* ---------- results ---------- */
+.result-wrap{padding:22px 20px 30px; text-align:center;}
+.certificate{background:linear-gradient(160deg,#fff 0%, var(--paper-2) 100%); border-radius:var(--radius); border:2.5px solid var(--sun);
+  box-shadow:var(--shadow); padding:30px 22px; position:relative; overflow:hidden;}
+.certificate::before, .certificate::after{content:''; position:absolute; width:130px; height:130px; border-radius:50%; opacity:.14;}
+.certificate::before{background:var(--coral); top:-42px; left:-42px;}
+.certificate::after{background:var(--mint); bottom:-42px; right:-42px;}
+.rank-seal{width:100px; height:100px; border-radius:50%; margin:0 auto 14px; border:3.5px solid var(--sun); display:flex; align-items:center;
+  justify-content:center; font-size:44px; background:#fff; box-shadow:0 10px 22px rgba(255,182,39,0.38); position:relative; z-index:1;}
+.result-wrap h2{font-size:25px; margin:0 0 4px; position:relative; z-index:1;}
+.result-wrap .rankname{font-weight:700; color:var(--coral-dark); font-size:18px; margin-bottom:14px; position:relative; z-index:1;}
+.score-grid{display:flex; gap:10px; margin:16px 0; position:relative; z-index:1;}
+.score-grid .box{flex:1; background:rgba(255,255,255,0.65); border:1.5px solid var(--line); border-radius:16px; padding:12px 6px;}
+.score-grid .box b{display:block; font-size:21px; font-weight:700;}
+.score-grid .box span{font-size:11.5px; color:var(--ink-soft);}
+.leftover-cards{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:10px 0 4px; position:relative; z-index:1;}
+.leftover-cards .lc{background:rgba(255,255,255,0.7); border:1.5px solid var(--line); border-radius:999px; padding:5px 11px; font-size:12.5px; font-weight:700;}
+
+/* ---------- player info form ---------- */
+.player-form{background:#fff; border:2px solid var(--line); border-radius:18px; padding:16px; margin:6px 0 18px;}
+.player-form .ff-label{font-size:12.5px; font-weight:700; color:var(--ink-soft); margin:0 0 12px; display:flex; align-items:center; gap:6px;}
+.player-form .ff-row{display:flex; gap:10px; margin-bottom:12px;}
+.player-form .ff-row:last-child{margin-bottom:0;}
+.player-form .ff-sublabel{font-size:11px; font-weight:600; color:var(--ink-soft); margin:0 0 5px 3px; font-family:'Sarabun';}
+.ff-col-sm{flex:1 1 0; min-width:0;}
+.ff-col-lg{flex:2 1 0; min-width:0;}
+.ff-col-full{flex:1 1 100%; min-width:0;}
+.player-form input, .player-form select{width:100%; border:2px solid var(--line); border-radius:12px; padding:12px 14px; font-size:15.5px;
+  font-family:'Sarabun'; color:var(--ink); background:var(--paper-2); box-sizing:border-box;}
+.player-form select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%237A6656'><path d='M5.5 7.5L10 12l4.5-4.5H5.5z'/></svg>");
+  background-repeat:no-repeat; background-position:right 12px center; background-size:16px; padding-right:30px;}
+.player-form input[type="number"]{-moz-appearance:textfield;}
+.player-form input:focus, .player-form select:focus{outline:none; border-color:var(--coral);}
+.share-note{display:flex; gap:8px; align-items:flex-start; background:#FFF3DA; border:1.5px dashed var(--sun); border-radius:12px;
+  padding:10px 12px; font-size:12px; color:#8A6300; line-height:1.6; margin-bottom:14px; font-family:'Sarabun';}
+
+/* ---------- leaderboard ---------- */
+.board-item{display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--line); border-radius:16px;
+  padding:12px 14px; margin-bottom:10px;}
+.board-item .rk{width:34px; height:34px; min-width:34px; border-radius:50%; background:var(--paper-2); display:flex; align-items:center;
+  justify-content:center; font-weight:700; font-size:14.5px; color:var(--ink-soft);}
+.board-item.top1 .rk{background:#FFE29A; color:#8A6300;}
+.board-item.top2 .rk{background:#E6E6EF; color:#5A5A6A;}
+.board-item.top3 .rk{background:#F3D2B8; color:#8A5330;}
+.board-item .binfo{flex:1; min-width:0;}
+.board-item .binfo b{display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.board-item .binfo span{font-size:11.5px; color:var(--ink-soft); font-family:'Sarabun';}
+.board-item .bscore{font-weight:700; font-size:17px; color:var(--coral-dark); flex-shrink:0;}
+.board-empty{text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:14px; font-family:'Sarabun'; line-height:1.7;}
+.save-status{display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:var(--ink-soft);
+  margin-top:14px; font-family:'Sarabun'; flex-wrap:wrap; text-align:center;}
+.spin{width:14px; height:14px; border:2.5px solid var(--line); border-top-color:var(--coral); border-radius:50%; animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.retry-link{color:var(--coral-dark); font-weight:700; text-decoration:underline; cursor:pointer;}
+
+.small-note{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:10px; line-height:1.6; font-family:'Sarabun';}
+footer.credit{text-align:center; font-size:12px; color:var(--ink-soft); padding:18px 20px 6px; opacity:.85; font-family:'Sarabun'; line-height:1.7;}
+footer.credit b{color:var(--ink);}
+
+@media (max-width:360px){
+  .hero h1{font-size:30px;}
+  .card-stage{height:370px;}
+}
+</style>
+</head>
+<body>
+<div class="paper-fiber"></div>
+<div class="blob-layer"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div><div class="blob b6"></div></div>
+<div class="bubble-layer" id="bubble-layer"></div>
+<div class="feedback-flash" id="feedback-flash"></div>
+<div id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screen-start">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span>ตำนานนักล่าโวหาร</div>
+      <div style="display:flex; gap:8px;">
+        <div class="iconbtn" id="btn-sound-toggle" title="เปิด/ปิดเสียง">🔊</div>
+        <div class="iconbtn gold" id="btn-howto-open" title="วิธีเล่น">📖</div>
+      </div>
+    </div>
+    <div class="hero">
+      <span class="hero-badge">🗺️ ภาษาไทย ม.6 · เกมผจญภัย</span>
+      <h1>ตำนาน<span class="accent">นักล่าโวหาร</span></h1>
+      <p class="lead">ผจญภัยไปใน 4 ดินแดนแห่งโวหารภาพพจน์ สะสมการ์ดพลังวิเศษ ไขปริศนาบทประพันธ์ และพิชิตหอคอยเจ้าปัญญาให้ได้ก่อนเวลาจะหมดลง!</p>
+
+      <div class="seal-art">
+        <span class="float-emoji e1">📜</span>
+        <span class="float-emoji e2">🔮</span>
+        <span class="float-emoji e3">✨</span>
+        <div class="ring">🦉<br>ผจญภัย<br>พิชิตภาพพจน์</div>
+      </div>
+
+      <div class="player-form">
+        <div class="ff-label">🧑‍🎓 ข้อมูลนักผจญภัย</div>
+        <div class="ff-row">
+          <div class="ff-col-sm">
+            <div class="ff-sublabel">คำนำหน้า</div>
+            <select id="input-prefix">
+              <option value="">เลือก</option>
+              <option value="นาย">นาย</option>
+              <option value="นางสาว">นางสาว</option>
+            </select>
+          </div>
+          <div class="ff-col-lg">
+            <div class="ff-sublabel">ชื่อ</div>
+            <input type="text" id="input-firstname" placeholder="ชื่อ" maxlength="40">
+          </div>
+        </div>
+        <div class="ff-row">
+          <div class="ff-col-full">
+            <div class="ff-sublabel">นามสกุล</div>
+            <input type="text" id="input-lastname" placeholder="นามสกุล" maxlength="40">
+          </div>
+        </div>
+        <div class="ff-row">
+          <div class="ff-col-sm">
+            <div class="ff-sublabel">ห้อง (ม.6/...)</div>
+            <select id="input-room">
+              <option value="">เลือกห้อง</option>
+              <option value="1">ม.6/1</option>
+              <option value="2">ม.6/2</option>
+              <option value="3">ม.6/3</option>
+              <option value="4">ม.6/4</option>
+              <option value="5">ม.6/5</option>
+              <option value="6">ม.6/6</option>
+              <option value="7">ม.6/7</option>
+              <option value="8">ม.6/8</option>
+              <option value="9">ม.6/9</option>
+            </select>
+          </div>
+          <div class="ff-col-sm">
+            <div class="ff-sublabel">เลขที่ (1-50)</div>
+            <input type="number" id="input-number" placeholder="เลขที่" min="1" max="50" step="1">
+          </div>
+        </div>
+      </div>
+      <div class="share-note">⚠️ คะแนนของคุณจะถูกบันทึกไว้ในทำเนียบนักผจญภัยที่เพื่อนร่วมห้องคนอื่น ๆ ที่เล่นผ่านลิงก์นี้จะมองเห็นได้ด้วยนะ</div>
+
+      <button class="btn" id="btn-start">🧭 เริ่มการผจญภัย</button>
+      <button class="btn ghost" id="btn-howto-open-2" style="margin-top:10px;">📖 อ่านวิธีเล่นก่อน</button>
+      <button class="btn secondary" id="btn-board-open" style="margin-top:10px;">🏆 ดูทำเนียบนักผจญภัย</button>
+
+      <div class="hero-foot">
+        <div class="stat-chip"><b>4</b><span>ดินแดนภารกิจ</span></div>
+        <div class="stat-chip"><b>5</b><span>การ์ดพลังวิเศษ</span></div>
+        <div class="stat-chip"><b>40+</b><span>ข้อฝึกฝน</span></div>
+      </div>
+
+      <div class="credit-card">
+        <div class="avatar">🍎</div>
+        <div class="txt">
+          <b>ครูอาจารี ชูสุวรรณ</b>
+          <span>ครูชำนาญการพิเศษ กลุ่มสาระการเรียนรู้ภาษาไทย</span>
+          <span>โรงเรียนกระทุ่มแบน "วิเศษสมุทคุณ" · ผู้สร้างสรรค์เกมนี้</span>
+        </div>
+      </div>
+    </div>
+    <footer class="credit">เนื้อหาอ้างอิงจากเอกสาร “โวหารภาพพจน์” ฉบับเต็ม<br>ออกแบบเพื่อการทบทวนก่อนสอบระดับชั้นมัธยมศึกษาปีที่ 6</footer>
+  </section>
+
+  <!-- ============ MAP SCREEN ============ -->
+  <section class="screen" id="screen-map">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-map-home">🏠</div>
+      <div class="brand"><span class="dot"></span>แผนที่การผจญภัย</div>
+      <div class="backpack-fab" id="btn-backpack-map">🎒<span class="badge-count" id="backpack-count-map">0</span></div>
+    </div>
+    <div class="mascot-row">
+      <div class="mascot-avatar">🦉</div>
+      <div class="mascot-bubble" id="map-mascot-text">เลือกดินแดนที่ต้องการผจญภัยได้เลยจ้า ต้องผ่านด่านตามลำดับนะ!</div>
+    </div>
+    <div class="map-wrap">
+      <div class="map-title">⭐ คะแนนรวม: <span id="map-score">0</span></div>
+      <div class="map-sub">ผ่านดินแดนตามลำดับเพื่อปลดล็อกหอคอยเจ้าปัญญา</div>
+
+      <div class="journey">
+        <div class="rail"></div>
+        <div class="node unlocked" data-stage="1" id="node-1">
+          <div class="circle">🌾</div>
+          <div class="meta"><b>1 · หมู่บ้านตำราวิเศษ</b><span>เรียนรู้บัตรคำ 19 ประเภท</span></div>
+          <div class="chev">›</div>
+        </div>
+        <div class="node locked" data-stage="2" id="node-2">
+          <div class="circle">🏛️</div>
+          <div class="meta"><b>2 · คฤหาสน์แห่งสัจธรรม</b><span>พิสูจน์จริง-เท็จ 10 ข้อ</span></div>
+          <div class="chev">›</div>
+        </div>
+        <div class="node locked" data-stage="3" id="node-3">
+          <div class="circle">🎪</div>
+          <div class="meta"><b>3 · จัตุรัสนักพูด</b><span>จับคู่ลักษณะการพูด 8 คู่</span></div>
+          <div class="chev">›</div>
+        </div>
+        <div class="node locked" data-stage="4" id="node-4">
+          <div class="circle">🏯</div>
+          <div class="meta"><b>4 · หอคอยเจ้าปัญญา</b><span>ศึกใหญ่จับเวลา 12 ข้อ</span></div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 1 : FLASHCARDS ============ -->
+  <section class="screen" id="screen-cards">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-cards-back">←</div>
+      <div class="brand"><span class="dot" style="background:var(--grape)"></span>หมู่บ้านตำราวิเศษ</div>
+      <div style="width:42px;"></div>
+    </div>
+    <div class="content">
+      <div class="quest-banner"><b>📜 ภารกิจ:</b> เปิดอ่านตำราคำทุกใบให้ครบ เพื่อปลดล็อกกล่องสมบัติและเรียนรู้โวหารภาพพจน์ก่อนออกเดินทาง</div>
+
+      <div class="tabbar">
+        <div class="tab active" id="tab-a" data-deck="figures">🖼️ โวหารภาพพจน์ (10)</div>
+        <div class="tab" id="tab-b" data-deck="speech">🗣️ ลักษณะการพูด (9)</div>
+      </div>
+
+      <div class="mem-row"><span>เปิดตำราแล้ว <b id="mem-count">0</b>/<span id="mem-total">19</span> ใบ</span><span id="mem-badge"></span></div>
+      <div class="progress-track"><div class="progress-fill" id="mem-progress" style="background:var(--grape); width:0%;"></div></div>
+
+      <div class="card-stage">
+        <div class="flip-card" id="flipcard">
+          <div class="face front">
+            <div class="term" id="card-term">-</div>
+            <div class="eng" id="card-eng">-</div>
+            <div class="tap-hint">แตะการ์ดเพื่อดูคำอธิบาย ↻</div>
+          </div>
+          <div class="face back">
+            <div class="lbl">คำอธิบาย</div>
+            <div class="def" id="card-def">-</div>
+            <div class="example"><i>ตัวอย่างจากเอกสาร</i><span id="card-example">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-nav">
+        <div class="navbtn" id="card-prev">‹</div>
+        <div class="dots" id="card-dots"></div>
+        <div class="navbtn" id="card-next">›</div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <button class="btn grape" id="btn-cards-done">ออกเดินทางสู่ด่านต่อไป ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 2 : TRUE/FALSE ============ -->
+  <section class="screen" id="screen-tf">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-tf-back">←</div>
+      <div class="brand"><span class="dot" style="background:var(--sky)"></span>คฤหาสน์แห่งสัจธรรม</div>
+      <div class="backpack-fab" id="btn-backpack-tf">🎒<span class="badge-count" id="backpack-count-tf">0</span></div>
+    </div>
+    <div class="content">
+      <div class="quest-banner"><b>🏛️ ภารกิจ:</b> วิเคราะห์ข้อความแต่ละข้อว่า “จริง” หรือ “ไม่จริง” ตามหลักไวยากรณ์โวหารภาพพจน์ — ตอบถูกติดกัน 3 ข้อ รับการ์ดพลังฟรี!</div>
+
+      <div class="status-row">
+        <div class="qno" id="tf-qno">ข้อที่ 1 / 10</div>
+        <div class="score-chip">⭐ <span id="tf-score">0</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="tf-progress" style="width:0%; background:var(--sky);"></div></div>
+
+      <div class="combo-chip" id="tf-combo" style="display:none;">🔥 คอมโบ <span id="tf-combo-n">0</span> ข้อติด!</div>
+
+      <div class="qcard">
+        <div class="qno" id="tf-qno2">ข้อที่ 1 / 10</div>
+        <div class="qtext" id="tf-qtext">...</div>
+        <div class="hint-box" id="tf-hint"></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-pill" id="pp-tf-hint" data-type="hint">💡<div>คัมภีร์ทีเด็ด</div><span class="ct"></span></div>
+        <div class="power-pill" id="pp-tf-double" data-type="double">⭐<div>เหรียญมงคล x2</div><span class="ct"></span></div>
+      </div>
+
+      <div class="tf-row" style="margin-top:14px;">
+        <button class="tf-btn true-btn" id="tf-true">✓ จริง</button>
+        <button class="tf-btn false-btn" id="tf-false">✕ ไม่จริง</button>
+      </div>
+
+      <div class="explain-box" id="tf-explain"></div>
+
+      <div style="margin-top:18px;">
+        <button class="btn sky" id="tf-next" disabled>ข้อถัดไป →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 3 : MATCHING ============ -->
+  <section class="screen" id="screen-match">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-match-back">←</div>
+      <div class="brand"><span class="dot" style="background:var(--mint)"></span>จัตุรัสนักพูด</div>
+      <div class="backpack-fab" id="btn-backpack-match">🎒<span class="badge-count" id="backpack-count-match">0</span></div>
+    </div>
+    <div class="content">
+      <div class="quest-banner"><b>🎪 ภารกิจ:</b> แตะ “ลักษณะการพูด” ทางซ้าย แล้วแตะ “บทประพันธ์” ทางขวาที่ตรงกัน จับคู่ครบโดยไม่พลาดเลย รับโบนัสพิเศษ!</div>
+      <div class="progress-track"><div class="progress-fill" id="match-progress" style="width:0%; background:var(--mint);"></div></div>
+
+      <div class="status-row">
+        <div class="score-chip">🔗 <span id="match-count">0</span>/8 คู่</div>
+        <div class="score-chip">❌ พลาด <span id="match-miss">0</span></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-pill" id="pp-match-hint" data-type="hint">🧭<div>เข็มทิศเรืองแสง</div><span class="ct"></span></div>
+      </div>
+
+      <div class="match-cols" style="margin-top:14px;">
+        <div class="match-col" id="match-col-terms"></div>
+        <div class="match-col" id="match-col-quotes"></div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <button class="btn mint" id="btn-match-done" disabled>เข้าสู่หอคอยเจ้าปัญญา ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 4 : BOSS ============ -->
+  <section class="screen" id="screen-boss">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-boss-back">←</div>
+      <div class="brand"><span class="dot" style="background:var(--coral)"></span>หอคอยเจ้าปัญญา</div>
+      <div class="hearts" id="boss-hearts"></div>
+    </div>
+    <div class="content">
+      <div class="quest-banner" id="boss-banner"><b>🏯 ศึกสุดท้าย:</b> ตอบให้ทันเวลาและถูกต้องเพื่อพิชิตหอคอย ใช้การ์ดพลังช่วยได้เมื่อจำเป็น — พลาด 3 ครั้งคือปราชัย!</div>
+
+      <div class="status-row">
+        <div class="qno" id="boss-qno">ข้อที่ 1 / 12</div>
+        <div class="score-chip">⭐ <span id="boss-score">0</span></div>
+      </div>
+      <div class="timerbar"><div class="timerfill" id="boss-timerfill"></div></div>
+
+      <div class="qcard" style="border-color:var(--coral); border-width:2.5px;">
+        <div class="qtext" id="boss-qtext">...</div>
+        <div class="hint-box" id="boss-hint"></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-pill" id="pp-boss-fifty" data-type="fifty">🔍<div>ตาทิพย์</div><span class="ct"></span></div>
+        <div class="power-pill" id="pp-boss-time" data-type="time">⏳<div>ทรายเวลา</div><span class="ct"></span></div>
+        <div class="power-pill" id="pp-boss-heal" data-type="heal">❤️<div>โอสถชุบใจ</div><span class="ct"></span></div>
+        <div class="power-pill" id="pp-boss-double" data-type="double">⭐<div>เหรียญมงคล</div><span class="ct"></span></div>
+      </div>
+
+      <div class="choice-list" id="boss-choices" style="margin-top:14px;"></div>
+
+      <div class="explain-box" id="boss-explain"></div>
+
+      <div style="margin-top:18px;">
+        <button class="btn" id="boss-next" disabled>ข้อถัดไป →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen" id="screen-results">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-results-home">🏠</div>
+      <div class="brand"><span class="dot"></span>สรุปผลการผจญภัย</div>
+      <div style="width:42px;"></div>
+    </div>
+    <div class="result-wrap">
+      <div class="certificate">
+        <div class="rank-seal" id="rank-emoji">🏆</div>
+        <h2>พิชิตหอคอยสำเร็จ!</h2>
+        <div class="rankname" id="rank-name">นักล่าโวหารฝึกหัด</div>
+        <div class="score-grid">
+          <div class="box"><b id="res-score">0</b><span>คะแนนรวม</span></div>
+          <div class="box"><b id="res-correct">0/40</b><span>ตอบถูก</span></div>
+          <div class="box"><b id="res-best">0</b><span>คอมโบสูงสุด</span></div>
+        </div>
+        <div class="leftover-cards" id="res-cards"></div>
+        <p style="font-size:13.5px; color:var(--ink-soft); line-height:1.7; position:relative; z-index:1; font-family:'Sarabun';" id="res-msg">เก่งมาก!</p>
+      </div>
+      <div class="save-status" id="save-status"><span class="spin"></span> กำลังบันทึกคะแนนลงทำเนียบ...</div>
+      <button class="btn" id="btn-replay" style="margin-top:18px;">🔁 ผจญภัยใหม่อีกครั้ง</button>
+      <button class="btn secondary" id="btn-board-open-2" style="margin-top:12px;">🏆 ดูทำเนียบนักผจญภัย</button>
+      <button class="btn ghost" id="btn-back-map" style="margin-top:12px;">กลับสู่แผนที่การผจญภัย</button>
+      <p class="small-note">แชร์ลิงก์นี้ให้เพื่อนร่วมผจญภัยทบทวนก่อนสอบได้เลย 📚</p>
+      <footer class="credit">สร้างสรรค์โดย <b>ครูอาจารี ชูสุวรรณ</b> ครูชำนาญการพิเศษ<br>กลุ่มสาระการเรียนรู้ภาษาไทย โรงเรียนกระทุ่มแบน "วิเศษสมุทคุณ"</footer>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="screen" id="screen-board">
+    <div class="topbar">
+      <div class="iconbtn" id="btn-board-back">←</div>
+      <div class="brand"><span class="dot" style="background:var(--sun)"></span>ทำเนียบนักผจญภัย</div>
+      <div class="iconbtn" id="btn-board-refresh" title="โหลดใหม่">🔄</div>
+    </div>
+    <div class="content">
+      <div class="quest-banner"><b>🏆 อันดับคะแนนสูงสุด:</b> แสดงคะแนน<b>สูงสุด</b>ของนักผจญภัยแต่ละคน (ไม่ซ้ำคน) เรียงจากมากไปน้อย</div>
+      <div class="status-row">
+        <div class="score-chip">👥 นักผจญภัยทั้งหมด <span id="board-total">0</span> คน</div>
+        <button class="btn gold" id="btn-board-download" style="width:auto; padding:9px 16px; font-size:13.5px; box-shadow:0 5px 0 var(--sun-dark), 0 8px 14px rgba(255,182,39,0.28);">⬇️ ดาวน์โหลด Excel/Sheet</button>
+      </div>
+      <div id="board-list"><div class="board-empty"><span class="spin" style="display:inline-block; vertical-align:middle;"></span> กำลังโหลดคะแนน...</div></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ BACKPACK MODAL ============ -->
+<div class="modal-overlay" id="backpack-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🎒 ย่ามนักผจญภัย</div>
+    <div class="modal-sub">การ์ดพลังวิเศษที่สะสมได้ระหว่างการเดินทาง แตะ “ใช้” เพื่อใช้ในข้อที่กำลังตอบอยู่</div>
+    <div id="backpack-list"></div>
+    <button class="btn secondary" id="btn-backpack-close" style="margin-top:6px;">ปิดย่าม</button>
+  </div>
+</div>
+
+<!-- ============ HOW TO PLAY MODAL ============ -->
+<div class="modal-overlay" id="howto-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📖 วิธีเล่น</div>
+    <div class="modal-sub">อ่านกติกาให้เข้าใจก่อนออกเดินทางผจญภัยกันเถอะ!</div>
+
+    <div class="howto-section">
+      <h3>🗺️ ภาพรวมการเล่น</h3>
+      <p>เดินทางผ่าน 4 ดินแดนตามลำดับ แต่ละดินแดนจะปลดล็อกก็ต่อเมื่อผ่านดินแดนก่อนหน้าแล้วเท่านั้น ตอบคำถามถูกต้องเพื่อสะสม “คะแนนดาว” ⭐ และ “การ์ดพลังวิเศษ” ไว้ใช้ช่วยเหลือในด่านถัดไป</p>
+    </div>
+
+    <div class="howto-section">
+      <h3>🏰 ด่านทั้ง 4</h3>
+      <div class="howto-stage"><div class="ic">🌾</div><div><b>1. หมู่บ้านตำราวิเศษ</b><span>เปิดบัตรคำ 19 ใบ เรียนรู้นิยามและตัวอย่างโวหารภาพพจน์ก่อนออกเดินทาง ไม่มีการให้คะแนนผิด-ถูก แต่เปิดครบจะได้กล่องสมบัติ</span></div></div>
+      <div class="howto-stage"><div class="ic">🏛️</div><div><b>2. คฤหาสน์แห่งสัจธรรม</b><span>ตอบจริง/ไม่จริง 10 ข้อ ตอบถูกติดกัน 3 ข้อรับการ์ดพลังฟรี 1 ใบ</span></div></div>
+      <div class="howto-stage"><div class="ic">🎪</div><div><b>3. จัตุรัสนักพูด</b><span>จับคู่ลักษณะการพูด 8 แบบกับบทประพันธ์ต้นฉบับ จับคู่ครบโดยไม่พลาดเลยรับโบนัสพิเศษ</span></div></div>
+      <div class="howto-stage"><div class="ic">🏯</div><div><b>4. หอคอยเจ้าปัญญา</b><span>ศึกใหญ่ 12 ข้อ จับเวลาข้อละ 20 วินาที มีหัวใจ 3 ดวง ตอบผิดหรือหมดเวลาเสียหัวใจ 1 ดวง หมดหัวใจคือปราชัย</span></div></div>
+    </div>
+
+    <div class="howto-section">
+      <h3>🎒 การ์ดพลังวิเศษ 5 ชนิด</h3>
+      <div class="howto-stage"><div class="ic">💡</div><div><b>คัมภีร์ทีเด็ด</b><span>เปิดคำใบ้ก่อนตอบ · ใช้ได้ในด่าน 2 และ 4</span></div></div>
+      <div class="howto-stage"><div class="ic">🧭</div><div><b>เข็มทิศเรืองแสง</b><span>ส่องให้เห็นคู่ที่ถูกต้องเรืองแสงชั่วครู่ · ใช้ได้ในด่าน 3</span></div></div>
+      <div class="howto-stage"><div class="ic">🔍</div><div><b>ตาทิพย์</b><span>ตัดตัวเลือกที่ผิดออก 2 ข้อ · ใช้ได้ในด่าน 4 เท่านั้น</span></div></div>
+      <div class="howto-stage"><div class="ic">⏳</div><div><b>ทรายเวลา</b><span>เพิ่มเวลาอีก 10 วินาที · ใช้ได้ในด่าน 4 เท่านั้น</span></div></div>
+      <div class="howto-stage"><div class="ic">❤️</div><div><b>โอสถชุบใจ</b><span>คืนหัวใจ 1 ดวง (สูงสุด 3 ดวง) · ใช้ได้ในด่าน 4 เท่านั้น</span></div></div>
+      <div class="howto-stage"><div class="ic">⭐</div><div><b>เหรียญมงคล</b><span>เพิ่มคะแนน 2 เท่าให้ข้อถัดไปที่ตอบถูก · ใช้ได้ทุกด่านคำถาม</span></div></div>
+    </div>
+
+    <div class="howto-section">
+      <h3>🏆 ตำแหน่งจบเกม</h3>
+      <p>เมื่อพิชิตหอคอยเจ้าปัญญาหรือหัวใจหมด เกมจะสรุปคะแนนรวมและมอบ “ตำแหน่งนักล่าโวหาร” ตั้งแต่ระดับมือใหม่ไปจนถึงปรมาจารย์ ตามสัดส่วนข้อที่ตอบถูกทั้งหมด</p>
+    </div>
+    <button class="btn" id="btn-howto-close" style="margin-top:6px;">เข้าใจแล้ว ออกเดินทาง! 🧭</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — grounded directly in the source document
+   ============================================================ */
+const FIGURE_CARDS = [
+  {term:"อุปมา", eng:"Simile · เปรียบเหมือน", def:"เปรียบเทียบสิ่งหนึ่งว่า “เหมือน” อีกสิ่งหนึ่ง สังเกตจากคำเปรียบ เช่น ดุจ ประดุจ ดัง ดั่ง เพียง เพี้ยง ปาน เฉก เหมือน อย่าง เล่ห์ ประเล่ห์ กล ดูราว ประหนึ่ง ราวกับ คล้าย ฉัน ข้อสำคัญ: ต้องแสดงการเปรียบว่า “เหมือน” เท่านั้น ถ้าหมายถึงเหมือนจริง จะไม่ใช่อุปมา", example:"“เขาวิ่งเร็วดังลมพัด” — ดังในที่นี้แปลว่าเปรียบเหมือน จึงเป็นอุปมา"},
+  {term:"อุปลักษณ์", eng:"Metaphor · เปรียบเป็น", def:"เปรียบเทียบสิ่งหนึ่งว่า “เป็น” อีกสิ่งหนึ่ง ใช้คำว่า เป็น เท่า คือ หรือเรียงคำที่จะเปรียบซ้อนไว้ข้างหน้า หรือใช้กลุ่มคำเปรียบโดยปริยาย ต้องมีความหมายว่า “เปรียบเป็น” ถ้าแสดงสภาพความเป็นจริงจะไม่ใช่", example:"“ไฟโทสะ” (โทสะเป็นไฟ) และ “เพชรน้ำค้าง” (น้ำค้างคือเพชร)"},
+  {term:"บุคลาธิษฐาน", eng:"Personification · ทำให้เป็นบุคคล", def:"เรียกอีกอย่างว่า บุคคลวัต หรือบุคคลสมมติ คือทำให้สิ่งที่ไม่ใช่คนมีกิริยาอาการ ความรู้สึกอย่างคน มี 3 ลักษณะ: ใช้กิริยาของคนกับสิ่งที่ไม่ใช่คน, สร้างนามธรรม/ธรรมชาติให้เป็นบุคคล, สร้างตัวละครในนิทานให้มีความรู้สึกนึกคิดอย่างคน", example:"“ป่าห่มเสื้อสีเขียวจงอย่างมีมนตร์” และ “ธรรมะ” สร้างเป็น “ธรรมเทวบุตร”"},
+  {term:"สัญลักษณ์", eng:"Symbol · สิ่งแทน", def:"ใช้สิ่งหนึ่งแทนอีกสิ่งหนึ่ง เนื่องจากมีคุณสมบัติบางประการร่วมกันหรือเกี่ยวข้องกัน", example:"“ไม้กางเขน” แทนศาสนาคริสต์ · “ดอกประดู่” แทนทหารเรือ · “น้ำค้าง” แทนความบริสุทธิ์"},
+  {term:"นามนัย", eng:"Metonymy · ส่วนแทนทั้งหมด", def:"ใช้ชื่อส่วนประกอบสำคัญของสิ่งนั้นแทนสิ่งนั้นทั้งหมด ต่างจากสัญลักษณ์ตรงที่นามนัยใช้ “ส่วนประกอบสำคัญของสิ่งนั้นเอง” ไม่ใช่สิ่งอื่นที่เกี่ยวข้องกัน", example:"“ฉัตร” แทนความเป็นกษัตริย์ · “เอวบาง” แทนผู้หญิง · “สาย” แทนโทรศัพท์"},
+  {term:"สัทพจน์", eng:"Onomatopoeia · เลียนเสียง", def:"การใช้คำเลียนเสียงธรรมชาติ นอกจากใช้เป็นศิลปะการประพันธ์แล้ว ยังจัดเป็นโวหารภาพพจน์ด้วย เพราะการใช้คำเลียนเสียงแทนสิ่งนั้นช่วยให้เห็นภาพของสิ่งนั้นได้ อาจหมายถึงคำที่มีเสียงบ่งถึงสี แสง ท่าทางได้ด้วย", example:"“เหง่งหง่าง” แทนระฆังกำลังสั่น · “วะวาบวะวาบ” (เป็นทั้งสัทพจน์และอัพภาส)"},
+  {term:"ปฏิพากย์ (ปฏิพจน์)", eng:"Oxymoron · คำขัดแย้ง", def:"เรียกอีกอย่างว่า ปฏิพจน์ หรือ วิภาษ คือการใช้คำที่มีความหมายขัดแย้งกัน นำมาเข้าคู่กันได้อย่างกลมกลืน เพื่อสร้างอารมณ์สะเทือนใจและให้สารลึกซึ้งกินใจ", example:"“ไฟฟ้าสว่าง แต่ลูกรู้สึกมืดจนน่าใจหาย” (สว่าง–มืด เป็นปฏิพากย์กัน)"},
+  {term:"อติพจน์", eng:"Hyperbole · กล่าวเกินจริง", def:"การกล่าวมากเกินจริงเพื่อเน้นอารมณ์ ความรู้สึก มิใช่กล่าวเท็จ", example:"“น้ำตาแม่ตกรินหยาดหนึ่ง อาจลวกใจลูกเลี่ยน” — เน้นความสำคัญของน้ำตาแม่ที่มีต่อจิตใจลูก"},
+  {term:"อวพจน์", eng:"Understatement · กล่าวน้อยกว่าจริง", def:"การกล่าวน้อยกว่าความเป็นจริง ตรงข้ามกับอติพจน์ที่กล่าวเกินจริง", example:"“คอยสักอึดใจเดียว” · “เส้นยาแดงผ่าแปด”"},
+  {term:"อธิพจน์", eng:"Irony · กล่าวเชิงเย้ยหยัน", def:"การกล่าวเชิงเย้ยหยันหรือประชด โดยมีเจตนาให้รู้สึกขัน", example:"“พี่ก็ทรงศักดากล้าหาญ แต่ข้าวสารเต็มกระบุงยังยกไหว” (ระเด่นลันได)"},
+];
+
+const SPEECH_CARDS = [
+  {term:"พูดเสียดสี", eng:"Sarcasm", def:"ลักษณะเดียวกับการพูดเหน็บแนม คือการพูดที่ทำให้ผู้ฟัง “ปวดแปลบแสบถึงใจ”", example:"“เห็นเทพีมีหนามลงรานน้ำ เปรียบเหมือนคำคนพูดไม่อ่อนหวาน” — สุนทรภู่ นิราศพระบาท"},
+  {term:"พูดประชด", eng:"Sarcastic irony", def:"แกล้งพูดให้เกินความไปเพื่อแสดงความไม่พอใจ", example:"คำพูดของพระเจ้านันทบุเรง “แม้นเจ้าครามเคราะห์กาจ จงอย่ายาตรยุทธนา...”"},
+  {term:"พูดกระแนะกระแหน", eng:"Taunting (mild)", def:"ลักษณะหนึ่งของการพูดเสียดสี แต่นุ่มนวลกว่า เป็นเชิงเหน็บแนมนิดหน่อย ไม่รุนแรงเท่าเสียดสี", example:"“เป็นที่ทราบกันดีอยู่แล้วว่า การศึกษาปัจจุบัน...มักจะมุ่งส่งเสริมด้านวิทยาการ โดยละเลยความเยือกเย็นของวิจารณญาณไปเสีย” (ข้อสอบปี 2534)"},
+  {term:"พูดตัดพ้อ", eng:"Reproach", def:"แสดงอารมณ์น้อยใจ เนื่องจากผู้ถูกตัดพ้อไม่ทำตามบทบาทที่ควรทำ หรือไม่ทำตามที่พูดหรือให้สัญญาไว้", example:"“พระคุณเอ๋ย พระคุณเจ้าเอ๋ย เจ้าประคุณของลูกเอ๋ย...” — ตอนพระกัณหาพ้อพระเวสสันดร"},
+  {term:"พูดเปรียบเปรย", eng:"Indirect comparison", def:"ลักษณะการพูดเปรียบอย่างไม่เจาะจงว่าเป็นผู้ใดผู้หนึ่ง", example:"“หัวล้านลูกละเบี้ยดูเสียหน้า ลูกขี้ข้าอะไรล้านประจานหัว” — นิราศพระบาท สุนทรภู่"},
+  {term:"พูดยั่วยุ", eng:"Provocation", def:"การพูดชักชวนให้ทำสิ่งที่ไม่ควร", example:"อธรรมเทวบุตรพูดยั่วยุให้คนทำในสิ่งที่ไม่ควร: “มามัวแต่กลัวบาป อยากสุขสนุกนั้น...”"},
+  {term:"พูดย้อน", eng:"Retort", def:"การพูดสวนตอบ", example:"ในนิทานเวตาล พระวิกรมาทิตย์ตอบคำถามเวตาลแล้วเวตาลพูดย้อนสวนกลับทันทีว่า “ความโง่ของข้าพเจ้าได้ทะลุแล้ว แต่พระองค์นั้นยัง...”"},
+  {term:"พูดเยาะเย้ย", eng:"Mockery", def:"การพูดให้ได้อาย ให้เจ็บช้ำน้ำใจ", example:"คำพูดของเวตาลที่ย้อนพระวิกรมาทิตย์ด้วยการเยาะเย้ยว่าเสียรู้เวตาล: “...จึงเป็นเหตุให้ข้าพเจ้าได้กลับไปแขวนตัวอยู่ยังต้นโศกในบัดนี้”"},
+  {term:"พูดส่อเสียด", eng:"Insinuation", def:"การพูดยุแหย่ พูดให้เขาแตกร้าวกัน ซึ่งนับเป็นการพูดที่เป็นภัยร้ายแรงกว่าพูดหยาบ พูดเท็จ และพูดเสียดสี", example:"เป็นลักษณะการพูดที่รุนแรงที่สุดในบรรดาลักษณะการพูดทั้งหมดที่กล่าวถึง"},
+];
+
+const TF_QUESTIONS = [
+  {q:'“เขาเหมือนพ่อมาก” ถือเป็นการใช้ภาพพจน์แบบอุปมา', a:false, hint:'ลองสังเกตว่าประโยคนี้หมายถึง “เหมือนจริง” หรือ “เปรียบเหมือน” กันแน่?', ex:'<b>ไม่จริง</b> — ประโยคนี้หมายถึง “เหมือนจริง” ไม่ใช่การเปรียบเทียบเชิงภาพพจน์ อุปมาต้องแสดงการเปรียบว่า “เหมือน” เท่านั้น ถ้าหมายถึงเหมือนจริง จะไม่ใช่อุปมา'},
+  {q:'“เขาวิ่งเร็วดังลมพัด” เป็นตัวอย่างของอุปมา', a:true, hint:'คำว่า “ดัง” ในที่นี้แปลว่าอะไร เปรียบเหมือน หรือ เสียงดัง?', ex:'<b>จริง</b> — คำว่า “ดัง” ในที่นี้แสดงความหมายว่า “เปรียบเหมือน” จึงเป็นอุปมา'},
+  {q:'“ดังตรลบโลกแล้ว” ที่หมายถึงเสียงดังไปทั่วโลก ถือเป็นอุปมา', a:false, hint:'ความหมายของ “ดัง” ในประโยคนี้ต่างจากประโยคก่อนหน้านะ', ex:'<b>ไม่จริง</b> — “ดัง” ในที่นี้แปลว่า “เสียงดัง” ไม่ใช่ “เปรียบเหมือน” จึงไม่ใช่อุปมา แต่เป็นการกล่าวมากเกินจริง หรือ อติพจน์'},
+  {q:'“น้ำเป็นฟอง” ถือเป็นการใช้ภาพพจน์แบบอุปลักษณ์', a:false, hint:'ประโยคนี้เป็นข้อเท็จจริง หรือเป็นการเปรียบเทียบ?', ex:'<b>ไม่จริง</b> — ประโยคนี้แสดงสภาพความเป็นจริง ไม่ใช่การเปรียบเป็น การใช้คำ “คือ เท่า เป็น” จะเป็นอุปลักษณ์ก็ต่อเมื่อมีความหมายว่า “เปรียบเป็น” เท่านั้น'},
+  {q:'“พี่คือผู้ร่วมบิดาหรือมารดาเดียวกันและเกิดก่อน” เป็นอุปลักษณ์', a:false, ex:'<b>ไม่จริง</b> — นี่คือคำนิยาม/ข้อเท็จจริงของคำว่า “พี่” ไม่ใช่การเปรียบเทียบเชิงภาพพจน์', hint:'ลองอ่านดูว่านี่คือ “คำนิยาม” หรือ “การเปรียบเทียบ”'},
+  {q:'คำว่า “วะวาบวะวาบ” และ “วะวับวะวับ” จัดเป็นทั้งสัทพจน์และอัพภาส (การซ้ำคำ) ในเวลาเดียวกัน', a:true, hint:'เอกสารต้นฉบับระบุไว้ตรง ๆ เลยนะ ลองนึกดู', ex:'<b>จริง</b> — เอกสารระบุไว้ชัดเจนว่า “วะวาบวะวาบ” และ “วะวับวะวับ” จึงเป็นทั้งสัทพจน์และอัพภาส'},
+  {q:'คำซ้อนเพื่อความหมายที่นำคำซึ่งมีความหมายตรงข้ามกันมาซ้อนกัน เช่น “ยินดียินร้าย” “ล้มลุก” สามารถจัดอยู่ในลักษณะโวหารภาพพจน์เชิงปฏิพากย์ได้', a:true, hint:'ปฏิพากย์คือการใช้คำที่มีความหมายขัดแย้งกันมาคู่กัน', ex:'<b>จริง</b> — คำซ้อนที่นำคำความหมายตรงข้ามมาซ้อนกัน เช่น ยินดียินร้าย ล้มลุก สุกดิบ คู่ตี่ ตัดต่อ ก็อาจจัดอยู่ในลักษณะโวหารภาพพจน์เชิงปฏิพากย์นี้ได้'},
+  {q:'หากตัวเลือกในข้อสอบไม่มีคำว่า “นามนัย” ให้เลือกตอบว่าสิ่งที่คล้ายกับ “ฉัตร” เป็น “นามนัย” เสมอ', a:false, hint:'ข้อสังเกตในเอกสารพูดถึงกรณีที่ตัวเลือกไม่มีคำว่า “นามนัย” ไว้อย่างชัดเจน', ex:'<b>ไม่จริง</b> — ข้อสังเกตระบุว่า ถ้าตัวเลือกไม่มีชื่อ “นามนัย” ให้ตอบเป็น “สัญลักษณ์” แต่ถ้ามีคำว่า “นามนัย” เป็นตัวเลือก ให้เลือกตอบ “นามนัย”'},
+  {q:'บุคลาธิษฐานสามารถเกิดจากการสร้างนามธรรมหรือธรรมชาติให้เป็นบุคคลได้ เช่น “ธรรมะ” สร้างเป็น “ธรรมเทวบุตร”', a:true, hint:'ลองนึกถึง 3 ลักษณะของบุคลาธิษฐานที่เรียนมาในด่าน 1', ex:'<b>จริง</b> — เป็นหนึ่งใน 3 ลักษณะของบุคลาธิษฐาน คือการสร้างให้นามธรรมหรือธรรมชาติเป็นบุคคล เช่น ธรรมะ → ธรรมเทวบุตร, ฟ้าแลบ → เมขลาล่อแก้ว'},
+  {q:'อวพจน์ คือ การกล่าวเกินความเป็นจริงเพื่อเน้นอารมณ์ความรู้สึก', a:false, hint:'อวพจน์กับอติพจน์เป็นคู่ตรงข้ามกัน ลองแยกให้ดี', ex:'<b>ไม่จริง</b> — นั่นคือความหมายของ “อติพจน์” ส่วน “อวพจน์” คือการกล่าวน้อยกว่าความเป็นจริง เช่น “คอยสักอึดใจเดียว”'},
+];
+
+const MATCH_PAIRS = [
+  {term:"พูดเสียดสี", quote:"“เห็นเทพีมีหนามลงรานน้ำ เปรียบเหมือนคำคนพูดไม่อ่อนหวาน”"},
+  {term:"พูดประชด", quote:"“แม้นเจ้าครามเคราะห์กาจ จงอย่ายาตรยุทธนา”"},
+  {term:"พูดกระแนะกระแหน", quote:"“การศึกษาปัจจุบัน...มักมุ่งส่งเสริมวิทยาการ โดยละเลยวิจารณญาณ”"},
+  {term:"พูดตัดพ้อ", quote:"“พระคุณเอ๋ย พระคุณเจ้าเอ๋ย เจ้าประคุณของลูกเอ๋ย”"},
+  {term:"พูดเปรียบเปรย", quote:"“หัวล้านลูกละเบี้ยดูเสียหน้า ลูกขี้ข้าอะไรล้านประจานหัว”"},
+  {term:"พูดยั่วยุ", quote:"“มามัวแต่กลัวบาป อยากสุขสนุกนั้น ก็จะอยู่ทำไมกัน”"},
+  {term:"พูดย้อน", quote:"“คำอธิบายเช่นนี้จะทะลุความโง่ของเอ็งเข้าไป ทำให้เอ็งเข้าใจได้หรือยัง”"},
+  {term:"พูดเยาะเย้ย", quote:"“...จึงเป็นเหตุให้ข้าพเจ้าได้กลับไปแขวนตัวอยู่ยังต้นโศกในบัดนี้”"},
+];
+
+const BOSS_QUESTIONS = [
+  {q:'“ป่าห่มเสื้อสีเขียวจงอย่างมีมนตร์” ใช้โวหารภาพพจน์ประเภทใด', choices:["อุปมา","บุคลาธิษฐาน","สัญลักษณ์","อติพจน์"], a:1, hint:'ป่าถูกให้ทำกิริยาแบบคนหรือเปล่า?', ex:'ป่าถูกให้กิริยา “ห่มเสื้อ” เหมือนคน — จึงเป็น <b>บุคลาธิษฐาน</b>'},
+  {q:'“ไม้กางเขน” ในฐานะที่ใช้แทนศาสนาคริสต์ จัดเป็นโวหารภาพพจน์ประเภทใด', choices:["นามนัย","สัญลักษณ์","อุปลักษณ์","อวพจน์"], a:1, hint:'ไม้กางเขนเป็นส่วนหนึ่งของศาสนาคริสต์เอง หรือเป็นสิ่งที่เกี่ยวข้องกัน?', ex:'ไม้กางเขนมีคุณสมบัติเกี่ยวข้องกับศาสนาคริสต์ จึงเป็น <b>สัญลักษณ์</b> (ไม่ใช่ส่วนประกอบของศาสนาคริสต์เอง)'},
+  {q:'“ฉัตร” ที่ใช้หมายถึง “ความเป็นกษัตริย์” จัดเป็นโวหารภาพพจน์ประเภทใด', choices:["สัญลักษณ์","อุปมา","นามนัย","บุคลาธิษฐาน"], a:2, hint:'ฉัตรเป็นส่วนประกอบสำคัญของความเป็นกษัตริย์โดยตรงหรือไม่?', ex:'ฉัตรเป็นส่วนประกอบสำคัญของความเป็นกษัตริย์โดยตรง จึงเป็น <b>นามนัย</b>'},
+  {q:'“เหง่งหง่าง” ที่ใช้แทนเสียงระฆังกำลังสั่น จัดเป็นโวหารภาพพจน์ประเภทใด', choices:["สัทพจน์","อติพจน์","ปฏิพากย์","อวพจน์"], a:0, hint:'คำนี้เลียนเสียงอะไรหรือเปล่า?', ex:'เป็นคำเลียนเสียงธรรมชาติ จึงเป็น <b>สัทพจน์</b>'},
+  {q:'“ไฟฟ้าสว่าง แต่ลูกรู้สึกมืดจนน่าใจหาย” ใช้โวหารภาพพจน์ประเภทใด', choices:["อุปลักษณ์","ปฏิพากย์ (ปฏิพจน์)","อธิพจน์","นามนัย"], a:1, hint:'มีคำสองคำที่ความหมายขัดแย้งกันอยู่ในประโยคนี้', ex:'“สว่าง” กับ “มืด” มีความหมายขัดแย้งกันแต่ใช้คู่กันอย่างกลมกลืน จึงเป็น <b>ปฏิพากย์</b>'},
+  {q:'“น้ำตาแม่ตกรินหยาดหนึ่ง อาจลวกใจลูกเลี่ยน” ใช้โวหารภาพพจน์ประเภทใด', choices:["อวพจน์","อธิพจน์","อติพจน์","อุปมา"], a:2, hint:'น้ำตาหยดเดียวลวกใจได้จริงหรือ นี่คือการกล่าวแบบใด?', ex:'เป็นการกล่าวมากเกินจริงเพื่อเน้นอารมณ์ความรู้สึก จึงเป็น <b>อติพจน์</b>'},
+  {q:'“คอยสักอึดใจเดียว” ใช้โวหารภาพพจน์ประเภทใด', choices:["อติพจน์","อวพจน์","สัญลักษณ์","สัทพจน์"], a:1, hint:'นี่คือการกล่าวมากกว่า หรือ น้อยกว่าความเป็นจริง?', ex:'เป็นการกล่าวน้อยกว่าความเป็นจริง จึงเป็น <b>อวพจน์</b>'},
+  {q:'“พี่ก็ทรงศักดากล้าหาญ แต่ข้าวสารเต็มกระบุงยังยกไหว” (ระเด่นลันได) ใช้โวหารภาพพจน์ประเภทใด', choices:["อธิพจน์","อุปลักษณ์","บุคลาธิษฐาน","ปฏิพากย์"], a:0, hint:'ประโยคนี้มีน้ำเสียงเย้ยหยันหรือประชดอยู่หรือเปล่า?', ex:'เป็นการกล่าวเชิงเย้ยหยันประชด จึงเป็น <b>อธิพจน์</b>'},
+  {q:'“ไฟโทสะ” ใช้โวหารภาพพจน์ประเภทใด', choices:["อุปมา","อุปลักษณ์","นามนัย","อวพจน์"], a:1, hint:'ลองแปลงกลับเป็นประโยคดู: “โทสะ...ไฟ”', ex:'เป็นการเปรียบว่าโทสะเป็นไฟ (เรียงคำเปรียบซ้อนไว้ข้างหน้า) จึงเป็น <b>อุปลักษณ์</b>'},
+  {q:'“เขาวิ่งเร็วดังลมพัด” ใช้โวหารภาพพจน์ประเภทใด', choices:["อุปลักษณ์","อุปมา","อติพจน์","สัทพจน์"], a:1, hint:'คำว่า “ดัง” ในที่นี้แปลว่าเปรียบเหมือนใช่ไหม?', ex:'“ดัง” ในที่นี้หมายถึงเปรียบเหมือน จึงเป็น <b>อุปมา</b>'},
+  {q:'ข้อความ “เห็นเทพีมีหนามลงรานน้ำ เปรียบเหมือนคำคนพูดไม่อ่อนหวาน” ของสุนทรภู่ แสดงลักษณะการพูดแบบใด', choices:["พูดประชด","พูดตัดพ้อ","พูดเสียดสี","พูดยั่วยุ"], a:2, hint:'ลองนึกถึงคำว่า “ปวดแปลบแสบถึงใจ” ที่เรียนมาในด่าน 1', ex:'เป็นการพูดที่ทำให้ผู้ฟัง “ปวดแปลบแสบถึงใจ” จึงเป็นลักษณะ <b>พูดเสียดสี</b>'},
+  {q:'คำพูดของพระเจ้านันทบุเรงที่ว่า “แม้นเจ้าครามเคราะห์กาจ จงอย่ายาตรยุทธนา” แสดงลักษณะการพูดแบบใด', choices:["พูดเยาะเย้ย","พูดประชด","พูดส่อเสียด","พูดย้อน"], a:1, hint:'พระเจ้านันทบุเรงกำลังแกล้งพูดเกินควรเพื่อแสดงความไม่พอใจหรือเปล่า?', ex:'เป็นการแกล้งพูดเกินควรไปเพื่อแสดงความไม่พอใจที่พระมหาอุปราชาทูลขอกระทำยุทธหัตถี จึงเป็น <b>พูดประชด</b>'},
+];
+
+const CARD_META = {
+  hint:   {icon:"💡", name:"คัมภีร์ทีเด็ด", desc:"เปิดคำใบ้ก่อนตอบ ใช้ได้ในด่าน 2, 3 และ 4"},
+  fifty:  {icon:"🔍", name:"ตาทิพย์",       desc:"ตัดตัวเลือกที่ผิดออก 2 ข้อ ใช้ได้เฉพาะด่าน 4"},
+  time:   {icon:"⏳", name:"ทรายเวลา",     desc:"เพิ่มเวลาอีก 10 วินาที ใช้ได้เฉพาะด่าน 4"},
+  heal:   {icon:"❤️", name:"โอสถชุบใจ",    desc:"คืนหัวใจ 1 ดวง (สูงสุด 3) ใช้ได้เฉพาะด่าน 4"},
+  double: {icon:"⭐", name:"เหรียญมงคล",   desc:"เพิ่มคะแนน 2 เท่าให้ข้อถัดไปที่ตอบถูก ใช้ได้ทุกด่านคำถาม"},
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  totalScore: 0,
+  bestStreak: 0,
+  currentStreak: 0,
+  stageDone: {1:false, 2:false, 3:false, 4:false},
+  cardsDeck: 'figures',
+  cardIndex: 0,
+  cardsSeen: new Set(),
+  tfIndex: 0,
+  tfCorrect: 0,
+  tfStreak: 0,
+  tfHintUsedThisQ: false,
+  matchSelectedTerm: null,
+  matchDone: 0,
+  matchMiss: 0,
+  matchHintUsedRemaining: 0,
+  bossIndex: 0,
+  bossLives: 3,
+  bossCorrect: 0,
+  bossTimer: null,
+  bossTimeLeft: 20,
+  bossFiftyUsedThisQ: false,
+  bossHintUsedThisQ: false,
+  totalCorrectAll: 0,
+  doubleActive: false,
+  inventory: {hint:2, fifty:1, time:1, heal:1, double:1},
+  currentContext: null, // 'tf' | 'match' | 'boss'
+  player: {prefix:'', firstName:'', lastName:'', klassRoom:'', number:''},
+  soundOn: true,
+  resultSaved: false,
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){return document.getElementById(id);}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function toast(msg, treasure){
+  const t = $('toast'); t.textContent = msg;
+  t.classList.toggle('treasure', !!treasure);
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+function confettiBurst(count){
+  count = count || 26;
+  const colors = ['#FF6F91','#31C08E','#FFB627','#8B6FD6','#3DAFD6'];
+  for(let i=0;i<count;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const size = 6 + Math.random()*6;
+    piece.style.width = size+'px';
+    piece.style.height = (size*0.4 + size)+'px';
+    piece.style.left = (Math.random()*100)+'vw';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const duration = 2.2 + Math.random()*1.4;
+    piece.style.animationDuration = duration+'s';
+    piece.style.animationDelay = (Math.random()*0.4)+'s';
+    document.body.appendChild(piece);
+    setTimeout(()=> piece.remove(), (duration+0.5)*1000);
+  }
+}
+
+/* ---------- sound effects (Web Audio, no external files) ---------- */
+const SFX = (function(){
+  let ctx = null;
+  function getCtx(){
+    if(!state.soundOn) return null;
+    if(!ctx){
+      try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx = null; }
+    }
+    if(ctx && ctx.state === 'suspended'){ ctx.resume(); }
+    return ctx;
+  }
+  function tone(freq, start, duration, type, gainPeak){
+    const c = getCtx(); if(!c) return;
+    try{
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, c.currentTime+start);
+      gain.gain.setValueAtTime(0, c.currentTime+start);
+      gain.gain.linearRampToValueAtTime(gainPeak||0.16, c.currentTime+start+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+start+duration);
+      osc.connect(gain); gain.connect(c.destination);
+      osc.start(c.currentTime+start);
+      osc.stop(c.currentTime+start+duration+0.03);
+    }catch(e){ /* audio not available, fail silently */ }
+  }
+  return {
+    correct(){ tone(784,0,0.12,'sine',0.16); tone(1046,0.09,0.18,'sine',0.16); },
+    wrong(){ tone(196,0,0.22,'sawtooth',0.11); tone(147,0.09,0.22,'sawtooth',0.09); },
+    timeout(){ tone(220,0,0.32,'sawtooth',0.13); },
+    stageClear(){ tone(523,0,0.14,'triangle',0.15); tone(659,0.12,0.14,'triangle',0.15); tone(784,0.24,0.14,'triangle',0.15); tone(1046,0.36,0.28,'triangle',0.18); },
+    powerUp(){ tone(880,0,0.09,'sine',0.13); tone(1174,0.07,0.09,'sine',0.13); tone(1568,0.14,0.18,'sine',0.15); },
+    flip(){ tone(500,0,0.05,'sine',0.06); },
+    click(){ tone(600,0,0.05,'square',0.05); },
+    /* distinct tone per player-form field (ascending pentatonic scale) */
+    formFocus(i){
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00]; // C5 D5 E5 G5 A5
+      tone(notes[i % notes.length], 0, 0.08, 'sine', 0.09);
+    },
+    /* distinct entry sound per game section */
+    enterMap(){ tone(659,0,0.07,'sine',0.09); tone(880,0.05,0.09,'sine',0.09); },
+    enterVillage(){ tone(392,0,0.09,'triangle',0.12); tone(523,0.07,0.13,'triangle',0.12); },
+    enterMansion(){ tone(294,0,0.11,'square',0.08); tone(370,0.08,0.14,'square',0.08); },
+    enterPlaza(){ tone(660,0,0.07,'sine',0.1); tone(784,0.06,0.07,'sine',0.1); tone(988,0.12,0.13,'sine',0.1); },
+    enterTower(){ tone(220,0,0.16,'sawtooth',0.12); tone(196,0.13,0.22,'sawtooth',0.12); },
+    enterBoard(){ tone(1046,0,0.1,'sine',0.13); tone(1318,0.08,0.16,'sine',0.13); },
+  };
+})();
+
+/* attach distinct focus sounds to each player-form field */
+['input-prefix','input-firstname','input-lastname','input-room','input-number'].forEach((id, i)=>{
+  const el = $(id);
+  if(el) el.addEventListener('focus', ()=> SFX.formFocus(i));
+});
+
+function feedbackFlash(kind){
+  const el = $('feedback-flash');
+  el.classList.remove('good','bad');
+  void el.offsetWidth; // restart animation
+  el.classList.add(kind);
+  setTimeout(()=> el.classList.remove(kind), 550);
+}
+function shakeScreen(){
+  const app = $('app');
+  app.classList.add('shake-screen');
+  setTimeout(()=> app.classList.remove('shake-screen'), 380);
+}
+
+/* ---------- floating pastel bubbles ---------- */
+function generateBubbles(){
+  const layer = $('bubble-layer');
+  if(!layer) return;
+  const colors = ['#FFD1E0','#C9F0E1','#D6E9FF','#FFE9C2','#E3D6FA','#FFC9D6'];
+  const count = 16;
+  for(let i=0;i<count;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 14 + Math.random()*46;
+    b.style.width = size+'px';
+    b.style.height = size+'px';
+    b.style.left = (Math.random()*100)+'vw';
+    b.style.background = colors[Math.floor(Math.random()*colors.length)];
+    b.style.setProperty('--drift', (Math.random()*90-45)+'px');
+    const duration = 14 + Math.random()*16;
+    b.style.animationDuration = duration+'s';
+    b.style.animationDelay = (-Math.random()*duration)+'s';
+    layer.appendChild(b);
+  }
+}
+generateBubbles();
+function addScore(pts){
+  let final = pts;
+  if(state.doubleActive && pts > 0){ final = pts * 2; state.doubleActive = false; toast(`⭐ เหรียญมงคลทำงาน! ได้ ${final} คะแนน`, true); }
+  state.totalScore += final;
+  $('map-score').textContent = state.totalScore;
+}
+function updateMapNodes(){
+  for(let i=1;i<=4;i++){
+    const node = $('node-'+i);
+    node.classList.remove('locked','unlocked','done');
+    if(state.stageDone[i]) node.classList.add('done');
+    else if(i===1 || state.stageDone[i-1]) node.classList.add('unlocked');
+    else node.classList.add('locked');
+  }
+}
+function randomCardType(){
+  const types = Object.keys(CARD_META);
+  return types[Math.floor(Math.random()*types.length)];
+}
+function grantRandomCard(){
+  const type = randomCardType();
+  state.inventory[type] = (state.inventory[type]||0) + 1;
+  toast(`🎁 กล่องสมบัติ! ได้รับการ์ด "${CARD_META[type].icon} ${CARD_META[type].name}"`, true);
+  refreshAllBackpackBadges();
+}
+function grantCard(type){
+  state.inventory[type] = (state.inventory[type]||0) + 1;
+  refreshAllBackpackBadges();
+}
+function totalCards(){ return Object.values(state.inventory).reduce((a,b)=>a+b,0); }
+function refreshAllBackpackBadges(){
+  ['map','tf','match'].forEach(ctx=>{
+    const el = $('backpack-count-'+ctx);
+    if(el) el.textContent = totalCards();
+  });
+  // update contextual power pill counters
+  document.querySelectorAll('.power-pill').forEach(pp=>{
+    const type = pp.dataset.type;
+    const ctEl = pp.querySelector('.ct');
+    if(ctEl) ctEl.textContent = state.inventory[type]||0;
+    pp.disabled = !(state.inventory[type] > 0);
+  });
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+$('btn-start').onclick = ()=>{
+  const prefix = $('input-prefix').value;
+  const firstName = $('input-firstname').value.trim();
+  const lastName = $('input-lastname').value.trim();
+  const roomVal = $('input-room').value;
+  const numberVal = $('input-number').value.trim();
+  if(!firstName || !lastName){
+    toast('กรอกชื่อและนามสกุลก่อนเริ่มผจญภัยด้วยนะ 🧑‍🎓');
+    (!firstName ? $('input-firstname') : $('input-lastname')).focus();
+    return;
+  }
+  if(!roomVal){ toast('เลือกห้องก่อนเริ่มผจญภัยด้วยนะ 🏷️'); $('input-room').focus(); return; }
+  const numberInt = parseInt(numberVal, 10);
+  if(!numberVal || isNaN(numberInt) || numberInt < 1 || numberInt > 50){
+    toast('กรอกเลขที่ระหว่าง 1-50 ก่อนเริ่มผจญภัยด้วยนะ 🔢');
+    $('input-number').focus();
+    return;
+  }
+  const klassRoom = 'ม.6/' + roomVal;
+  state.player = {prefix, firstName, lastName, klassRoom, number: String(numberInt)};
+  showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); refreshAllBackpackBadges();
+};
+$('btn-map-home').onclick = ()=> showScreen('screen-start');
+$('btn-results-home').onclick = ()=> showScreen('screen-start');
+$('btn-back-map').onclick = ()=> { showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+$('btn-board-open').onclick = ()=> openBoard();
+$('btn-board-open-2').onclick = ()=> openBoard();
+$('btn-board-back').onclick = ()=> {
+  if(state.stageDone[4] || state.resultSaved){ showScreen('screen-results'); } else { showScreen('screen-start'); }
+};
+$('btn-board-refresh').onclick = ()=> loadScoreboard();
+$('btn-sound-toggle').onclick = ()=>{
+  state.soundOn = !state.soundOn;
+  $('btn-sound-toggle').textContent = state.soundOn ? '🔊' : '🔇';
+  if(state.soundOn) SFX.click();
+};
+
+$('btn-cards-back').onclick = ()=> { showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+$('btn-tf-back').onclick = ()=> { showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+$('btn-match-back').onclick = ()=> { showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+$('btn-boss-back').onclick = ()=> { clearInterval(state.bossTimer); showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+
+document.querySelectorAll('.node').forEach(node=>{
+  node.addEventListener('click', ()=>{
+    if(node.classList.contains('locked')) { toast('ต้องผ่านดินแดนก่อนหน้าก่อนนะ 🔒'); return; }
+    const stage = node.dataset.stage;
+    if(stage==='1') openCards();
+    if(stage==='2') openTF();
+    if(stage==='3') openMatch();
+    if(stage==='4') openBoss();
+  });
+});
+
+/* how to play modal */
+function openHowto(){ $('howto-modal').classList.add('show'); }
+function closeHowto(){ $('howto-modal').classList.remove('show'); }
+$('btn-howto-open').onclick = openHowto;
+$('btn-howto-open-2').onclick = openHowto;
+$('btn-howto-close').onclick = closeHowto;
+$('howto-modal').addEventListener('click', (e)=>{ if(e.target.id==='howto-modal') closeHowto(); });
+
+/* backpack modal */
+function renderBackpack(){
+  const wrap = $('backpack-list'); wrap.innerHTML = '';
+  Object.keys(CARD_META).forEach(type=>{
+    const meta = CARD_META[type];
+    const count = state.inventory[type]||0;
+    const usable = canUseCard(type) && count>0;
+    const row = document.createElement('div');
+    row.className = 'pcard';
+    row.innerHTML = `<div class="ic">${meta.icon}</div>
+      <div class="info"><b>${meta.name}</b><span>${meta.desc}</span></div>
+      <button class="use-btn" ${usable?'':'disabled'}>ใช้ (${count})</button>`;
+    row.querySelector('.use-btn').onclick = ()=>{ useCard(type); closeBackpack(); };
+    wrap.appendChild(row);
+  });
+}
+function openBackpack(){ renderBackpack(); $('backpack-modal').classList.add('show'); }
+function closeBackpack(){ $('backpack-modal').classList.remove('show'); }
+$('btn-backpack-map').onclick = openBackpack;
+$('btn-backpack-tf').onclick = openBackpack;
+$('btn-backpack-match').onclick = openBackpack;
+$('btn-backpack-close').onclick = closeBackpack;
+$('backpack-modal').addEventListener('click', (e)=>{ if(e.target.id==='backpack-modal') closeBackpack(); });
+
+document.querySelectorAll('.power-pill').forEach(pp=>{
+  pp.addEventListener('click', ()=>{
+    const type = pp.dataset.type;
+    if(!(state.inventory[type] > 0)) { toast('การ์ดใบนี้หมดแล้ว ลองสะสมเพิ่มนะ'); return; }
+    useCard(type);
+  });
+});
+
+function canUseCard(type){
+  const ctx = state.currentContext;
+  if(type==='double') return ctx==='tf' || ctx==='match' || ctx==='boss';
+  if(type==='hint') return (ctx==='tf' && !state.tfHintUsedThisQ) || (ctx==='match') || (ctx==='boss' && !state.bossHintUsedThisQ);
+  if(type==='fifty') return ctx==='boss' && !state.bossFiftyUsedThisQ;
+  if(type==='time') return ctx==='boss';
+  if(type==='heal') return ctx==='boss' && state.bossLives < 3;
+  return false;
+}
+
+function useCard(type){
+  if(!(state.inventory[type] > 0)) { toast('การ์ดใบนี้หมดแล้ว'); return; }
+  if(!canUseCard(type)) { toast('ใช้การ์ดนี้ในสถานการณ์นี้ไม่ได้นะ'); return; }
+  state.inventory[type]--;
+  refreshAllBackpackBadges();
+  SFX.powerUp();
+
+  if(type==='double'){
+    state.doubleActive = true;
+    toast('⭐ เหรียญมงคลพร้อมใช้งาน! คำตอบถูกข้อถัดไปได้คะแนน x2');
+  }
+  else if(type==='hint'){
+    if(state.currentContext==='tf'){
+      state.tfHintUsedThisQ = true;
+      const q = TF_QUESTIONS[state.tfIndex];
+      $('tf-hint').textContent = '💡 ' + (q.hint || 'ลองอ่านโจทย์ให้ละเอียดอีกครั้งนะ');
+      $('tf-hint').classList.add('show');
+    } else if(state.currentContext==='boss'){
+      state.bossHintUsedThisQ = true;
+      const q = BOSS_QUESTIONS[state.bossIndex];
+      $('boss-hint').textContent = '💡 ' + (q.hint || 'ลองคิดถึงนิยามที่เรียนมาในด่าน 1 นะ');
+      $('boss-hint').classList.add('show');
+    } else if(state.currentContext==='match'){
+      doMatchCompassHint();
+    }
+  }
+  else if(type==='fifty'){
+    state.bossFiftyUsedThisQ = true;
+    const q = BOSS_QUESTIONS[state.bossIndex];
+    const buttons = document.querySelectorAll('#boss-choices .choice');
+    const wrongIdxs = [0,1,2,3].filter(i=>i!==q.a);
+    const toRemove = shuffled(wrongIdxs).slice(0,2);
+    toRemove.forEach(i=> buttons[i].classList.add('removed'));
+    toast('🔍 ตาทิพย์ตัดตัวเลือกผิดออก 2 ข้อแล้ว!');
+  }
+  else if(type==='time'){
+    state.bossTimeLeft = Math.min(30, state.bossTimeLeft + 10);
+    toast('⏳ เวลาเพิ่มขึ้นอีก 10 วินาที!');
+  }
+  else if(type==='heal'){
+    state.bossLives = Math.min(3, state.bossLives + 1);
+    renderHearts();
+    toast('❤️ ได้รับหัวใจคืนมา 1 ดวง!');
+  }
+  refreshAllBackpackBadges();
+}
+
+/* ============================================================
+   STAGE 1 — FLASHCARDS
+   ============================================================ */
+function currentDeck(){ return state.cardsDeck==='figures' ? FIGURE_CARDS : SPEECH_CARDS; }
+function cardKey(deckName, idx){ return deckName+':'+idx; }
+
+function openCards(){
+  state.cardIndex = 0;
+  renderCard();
+  updateMemProgress();
+  showScreen('screen-cards');
+  SFX.enterVillage();
+}
+$('tab-a').onclick = ()=>{ switchDeck('figures'); };
+$('tab-b').onclick = ()=>{ switchDeck('speech'); };
+function switchDeck(name){
+  state.cardsDeck = name; state.cardIndex = 0;
+  $('tab-a').classList.toggle('active', name==='figures');
+  $('tab-b').classList.toggle('active', name==='speech');
+  renderCard();
+}
+function renderCard(){
+  const deck = currentDeck();
+  const c = deck[state.cardIndex];
+  $('flipcard').classList.remove('flipped');
+  $('card-term').textContent = c.term;
+  $('card-eng').textContent = c.eng;
+  $('card-def').textContent = c.def;
+  $('card-example').textContent = c.example;
+  const dotsWrap = $('card-dots');
+  dotsWrap.innerHTML = '';
+  deck.forEach((_,i)=>{
+    const d = document.createElement('span');
+    if(i===state.cardIndex) d.classList.add('on');
+    else if(state.cardsSeen.has(cardKey(state.cardsDeck,i))) d.classList.add('seen');
+    dotsWrap.appendChild(d);
+  });
+}
+function updateMemProgress(){
+  const total = FIGURE_CARDS.length + SPEECH_CARDS.length;
+  $('mem-total').textContent = total;
+  $('mem-count').textContent = state.cardsSeen.size;
+  $('mem-progress').style.width = (state.cardsSeen.size/total*100)+'%';
+  if(state.cardsSeen.size >= total){
+    $('mem-badge').textContent = '🎖️ นักสะสมปัญญา!';
+  }
+}
+$('flipcard').onclick = ()=>{
+  $('flipcard').classList.toggle('flipped');
+  SFX.flip();
+  const key = cardKey(state.cardsDeck, state.cardIndex);
+  if(!state.cardsSeen.has(key)){
+    const total = FIGURE_CARDS.length + SPEECH_CARDS.length;
+    state.cardsSeen.add(key);
+    updateMemProgress();
+    if(state.cardsSeen.size === total){
+      grantRandomCard();
+    }
+  }
+  renderCard(); // refresh dots seen state without losing flip visually is fine since flip persists via class toggle above
+  $('flipcard').classList.toggle('flipped'); // renderCard reset flip off; toggle it back on if it was just opened
+};
+$('card-prev').onclick = ()=>{
+  const deck = currentDeck();
+  state.cardIndex = (state.cardIndex - 1 + deck.length) % deck.length;
+  renderCard();
+};
+$('card-next').onclick = ()=>{
+  const deck = currentDeck();
+  state.cardIndex = (state.cardIndex + 1) % deck.length;
+  renderCard();
+};
+$('btn-cards-done').onclick = ()=>{
+  if(!state.stageDone[1]){ state.stageDone[1] = true; addScore(20); toast('เก็บบัตรคำครบแล้ว +20 คะแนน ✨'); confettiBurst(18); SFX.stageClear(); }
+  showScreen('screen-map'); updateMapNodes(); SFX.enterMap();
+};
+
+/* ============================================================
+   STAGE 2 — TRUE / FALSE
+   ============================================================ */
+function openTF(){
+  state.tfIndex = 0; state.tfCorrect = 0; state.tfStreak = 0;
+  state.currentContext = 'tf';
+  $('tf-score').textContent = 0;
+  renderTF();
+  showScreen('screen-tf');
+  refreshAllBackpackBadges();
+  SFX.enterMansion();
+}
+function renderTF(){
+  state.tfHintUsedThisQ = false;
+  const q = TF_QUESTIONS[state.tfIndex];
+  $('tf-qno').textContent = `ข้อที่ ${state.tfIndex+1} / ${TF_QUESTIONS.length}`;
+  $('tf-qno2').textContent = `ข้อที่ ${state.tfIndex+1} / ${TF_QUESTIONS.length}`;
+  $('tf-qtext').innerHTML = q.q;
+  $('tf-hint').classList.remove('show'); $('tf-hint').textContent='';
+  $('tf-progress').style.width = (state.tfIndex/TF_QUESTIONS.length*100)+'%';
+  $('tf-true').className = 'tf-btn true-btn';
+  $('tf-false').className = 'tf-btn false-btn';
+  $('tf-true').disabled = false; $('tf-false').disabled = false;
+  $('tf-explain').classList.remove('show');
+  $('tf-next').disabled = true;
+  refreshAllBackpackBadges();
+}
+function answerTF(val){
+  const q = TF_QUESTIONS[state.tfIndex];
+  const correct = (val === q.a);
+  $('tf-true').disabled = true; $('tf-false').disabled = true;
+  const trueBtn = $('tf-true'), falseBtn = $('tf-false');
+  if(q.a === true) trueBtn.classList.add('correct'); else falseBtn.classList.add('correct');
+  if(!correct){ (val? trueBtn: falseBtn).classList.add('wrong'); }
+  if(correct){
+    state.tfCorrect++; addScore(10); registerStreak(true);
+    state.tfStreak++;
+    toast('ถูกต้อง! +10 คะแนน');
+    SFX.correct(); feedbackFlash('good');
+    if(state.tfStreak > 0 && state.tfStreak % 3 === 0){ grantRandomCard(); }
+    $('tf-combo').style.display = state.tfStreak>=2 ? 'inline-flex' : 'none';
+    $('tf-combo-n').textContent = state.tfStreak;
+  } else {
+    registerStreak(false); state.tfStreak = 0;
+    $('tf-combo').style.display = 'none';
+    toast('ยังไม่ถูก ลองอ่านคำอธิบายด้านล่างนะ');
+    SFX.wrong(); feedbackFlash('bad'); shakeScreen();
+  }
+  state.totalCorrectAll += correct ? 1 : 0;
+  $('tf-score').textContent = state.tfCorrect;
+  const box = $('tf-explain'); box.innerHTML = q.ex; box.classList.add('show');
+  $('tf-next').disabled = false;
+}
+$('tf-true').onclick = ()=> answerTF(true);
+$('tf-false').onclick = ()=> answerTF(false);
+$('tf-next').onclick = ()=>{
+  state.tfIndex++;
+  if(state.tfIndex >= TF_QUESTIONS.length){
+    $('tf-progress').style.width = '100%';
+    if(!state.stageDone[2]){ state.stageDone[2]=true; addScore(15); confettiBurst(18); SFX.stageClear(); }
+    toast(`จบดินแดน! ตอบถูก ${state.tfCorrect}/${TF_QUESTIONS.length} ข้อ`);
+    setTimeout(()=>{ showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); }, 900);
+    return;
+  }
+  renderTF();
+};
+
+/* ============================================================
+   STAGE 3 — MATCHING
+   ============================================================ */
+function shuffled(arr){ return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]); }
+
+function openMatch(){
+  state.matchSelectedTerm = null; state.matchDone = 0; state.matchMiss = 0;
+  state.currentContext = 'match';
+  $('match-count').textContent = 0;
+  $('match-miss').textContent = 0;
+  $('match-progress').style.width = '0%';
+  $('btn-match-done').disabled = true;
+  const termsWrap = $('match-col-terms'); termsWrap.innerHTML = '';
+  const quotesWrap = $('match-col-quotes'); quotesWrap.innerHTML = '';
+
+  const shuffledTerms = shuffled(MATCH_PAIRS.map((p,i)=>({...p, idx:i})));
+  const shuffledQuotes = shuffled(MATCH_PAIRS.map((p,i)=>({...p, idx:i})));
+
+  shuffledTerms.forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'match-item term';
+    el.textContent = p.term;
+    el.dataset.idx = p.idx;
+    el.dataset.role = 'term';
+    el.onclick = ()=> onMatchTermClick(el, p.idx);
+    termsWrap.appendChild(el);
+  });
+  shuffledQuotes.forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'match-item quote';
+    el.textContent = p.quote;
+    el.dataset.idx = p.idx;
+    el.dataset.role = 'quote';
+    el.onclick = ()=> onMatchQuoteClick(el, p.idx);
+    quotesWrap.appendChild(el);
+  });
+  showScreen('screen-match');
+  refreshAllBackpackBadges();
+  SFX.enterPlaza();
+}
+function onMatchTermClick(el, idx){
+  if(el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-item.term').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  state.matchSelectedTerm = {el, idx};
+}
+function doMatchCompassHint(){
+  if(!state.matchSelectedTerm){ toast('เลือก “ลักษณะการพูด” ทางซ้ายก่อน แล้วค่อยใช้เข็มทิศนะ'); state.inventory.hint++; refreshAllBackpackBadges(); return; }
+  const idx = state.matchSelectedTerm.idx;
+  const targetEl = document.querySelector(`.match-item.quote[data-idx="${idx}"]`);
+  if(targetEl && !targetEl.classList.contains('matched')){
+    targetEl.classList.add('glow');
+    toast('🧭 เข็มทิศชี้ทางให้แล้ว!');
+    setTimeout(()=> targetEl.classList.remove('glow'), 2200);
+  }
+}
+function onMatchQuoteClick(el, idx){
+  if(el.classList.contains('matched')) return;
+  if(!state.matchSelectedTerm){ toast('เลือก “ลักษณะการพูด” ทางซ้ายก่อนนะ'); return; }
+  if(state.matchSelectedTerm.idx === idx){
+    el.classList.add('matched'); el.classList.remove('selected');
+    state.matchSelectedTerm.el.classList.add('matched'); state.matchSelectedTerm.el.classList.remove('selected');
+    state.matchDone++;
+    addScore(8); state.totalCorrectAll++;
+    registerStreak(true);
+    SFX.correct();
+    $('match-count').textContent = state.matchDone;
+    $('match-progress').style.width = (state.matchDone/MATCH_PAIRS.length*100)+'%';
+    state.matchSelectedTerm = null;
+    if(state.matchDone >= MATCH_PAIRS.length){
+      $('btn-match-done').disabled = false;
+      if(!state.stageDone[3]){
+        state.stageDone[3]=true; addScore(15);
+        if(state.matchMiss === 0){ addScore(20); grantCard('double'); toast('🏅 จับคู่สมบูรณ์แบบ! ไม่พลาดเลย ได้รับเหรียญมงคลฟรี!', true); }
+      }
+      toast('จับคู่ครบทุกคู่แล้ว เยี่ยมมาก! 🎉');
+      confettiBurst(20);
+      SFX.stageClear();
+    }
+  } else {
+    registerStreak(false);
+    state.matchMiss++;
+    $('match-miss').textContent = state.matchMiss;
+    el.classList.add('shake');
+    state.matchSelectedTerm.el.classList.add('shake');
+    toast('ยังไม่ตรงกันนะ ลองใหม่อีกครั้ง');
+    SFX.wrong();
+    setTimeout(()=>{
+      el.classList.remove('shake');
+      state.matchSelectedTerm.el.classList.remove('shake', 'selected');
+      state.matchSelectedTerm = null;
+    }, 400);
+  }
+}
+$('btn-match-done').onclick = ()=>{ showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); };
+
+/* ============================================================
+   STAGE 4 — BOSS (timed multiple choice)
+   ============================================================ */
+function openBoss(){
+  state.bossIndex = 0; state.bossLives = 3; state.bossCorrect = 0;
+  state.currentContext = 'boss';
+  $('boss-score').textContent = 0;
+  renderHearts();
+  renderBoss();
+  showScreen('screen-boss');
+  refreshAllBackpackBadges();
+  SFX.enterTower();
+}
+function renderHearts(){
+  const wrap = $('boss-hearts'); wrap.innerHTML = '';
+  for(let i=0;i<3;i++){
+    const s = document.createElement('span');
+    s.className = 'heart' + (i < state.bossLives ? '' : ' lost');
+    s.textContent = '❤️';
+    wrap.appendChild(s);
+  }
+}
+function renderBoss(){
+  clearInterval(state.bossTimer);
+  state.bossFiftyUsedThisQ = false;
+  state.bossHintUsedThisQ = false;
+  const q = BOSS_QUESTIONS[state.bossIndex];
+  $('boss-qno').textContent = `ข้อที่ ${state.bossIndex+1} / ${BOSS_QUESTIONS.length}`;
+  $('boss-qtext').innerHTML = q.q;
+  $('boss-hint').classList.remove('show'); $('boss-hint').textContent='';
+  const list = $('boss-choices'); list.innerHTML = '';
+  const order = [0,1,2,3];
+  order.forEach(i=>{
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="num">${String.fromCharCode(65+i)}</span><span>${q.choices[i]}</span>`;
+    btn.onclick = ()=> answerBoss(i, btn);
+    list.appendChild(btn);
+  });
+  $('boss-explain').classList.remove('show');
+  $('boss-next').disabled = true;
+  state.bossTimeLeft = 20;
+  const fill = $('boss-timerfill');
+  fill.style.transition = 'none'; fill.style.width = '100%'; fill.classList.remove('danger');
+  requestAnimationFrame(()=>{ fill.style.transition = 'width 1s linear'; });
+  state.bossTimer = setInterval(()=>{
+    state.bossTimeLeft--;
+    const pct = Math.max(0,(state.bossTimeLeft/20)*100);
+    fill.style.width = pct+'%';
+    if(state.bossTimeLeft <= 6) fill.classList.add('danger');
+    if(state.bossTimeLeft <= 0){
+      clearInterval(state.bossTimer);
+      answerBoss(-1, null); // timeout
+    }
+  },1000);
+  refreshAllBackpackBadges();
+}
+function answerBoss(chosenIdx, btnEl){
+  clearInterval(state.bossTimer);
+  const q = BOSS_QUESTIONS[state.bossIndex];
+  const buttons = document.querySelectorAll('#boss-choices .choice');
+  buttons.forEach(b=> b.disabled = true);
+  const correctBtn = buttons[q.a];
+  correctBtn.classList.add('correct');
+  const correct = chosenIdx === q.a;
+  if(!correct && btnEl) btnEl.classList.add('wrong');
+  if(correct){
+    state.bossCorrect++; state.totalCorrectAll++;
+    const pts = 15 + Math.max(0, state.bossTimeLeft);
+    addScore(pts); registerStreak(true);
+    toast(`ถูกต้อง! +${pts} คะแนน`);
+    SFX.correct(); feedbackFlash('good');
+    if(state.currentStreak > 0 && state.currentStreak % 3 === 0){ grantRandomCard(); }
+  } else {
+    state.bossLives--;
+    registerStreak(false);
+    renderHearts();
+    toast(chosenIdx===-1 ? 'หมดเวลา! ⏱' : 'ตอบผิด เสียหัวใจ 1 ดวง');
+    if(chosenIdx===-1){ SFX.timeout(); } else { SFX.wrong(); }
+    feedbackFlash('bad'); shakeScreen();
+  }
+  $('boss-score').textContent = state.bossCorrect;
+  const box = $('boss-explain'); box.innerHTML = q.ex; box.classList.add('show');
+  $('boss-next').disabled = false;
+
+  if(state.bossLives <= 0){
+    $('boss-next').disabled = true;
+    setTimeout(()=> finishBoss(false), 1400);
+  }
+}
+$('boss-next').onclick = ()=>{
+  state.bossIndex++;
+  if(state.bossIndex >= BOSS_QUESTIONS.length){ finishBoss(true); return; }
+  renderBoss();
+};
+function finishBoss(cleared){
+  if(cleared && !state.stageDone[4]){ state.stageDone[4]=true; addScore(30); SFX.stageClear(); }
+  showResults();
+}
+
+/* ============================================================
+   STREAK / SCORE TRACKING
+   ============================================================ */
+function registerStreak(correct){
+  if(correct){ state.currentStreak++; state.bestStreak = Math.max(state.bestStreak, state.currentStreak); }
+  else { state.currentStreak = 0; }
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function getRankInfo(ratio){
+  if(ratio >= 0.9) return {emoji:'🏆', name:'ปรมาจารย์นักล่าโวหาร', msg:'ยอดเยี่ยมมาก! คุณเข้าใจโวหารภาพพจน์แทบทุกประเภทอย่างแม่นยำ พร้อมลงสนามสอบจริงแล้ว'};
+  if(ratio >= 0.7) return {emoji:'🥇', name:'นักล่าโวหารชำนาญการ', msg:'เก่งมาก! ยังมีบางจุดที่ควรทบทวนเพิ่มเติม ลองย้อนดูคำอธิบายในข้อที่พลาดอีกครั้ง'};
+  if(ratio >= 0.5) return {emoji:'🥈', name:'นักล่าโวหารฝึกหัด', msg:'ทำได้ดี! ลองกลับไปทบทวนบัตรคำในหมู่บ้านตำราวิเศษอีกรอบ แล้วมาลองใหม่เพื่อคะแนนที่ดีขึ้น'};
+  return {emoji:'🌱', name:'นักล่าโวหารมือใหม่', msg:'เริ่มต้นได้ดี! การฝึกฝนซ้ำ ๆ จะช่วยให้จำโวหารภาพพจน์แต่ละประเภทได้แม่นยำขึ้น สู้ ๆ นะ'};
+}
+const TOTAL_QUESTIONS = TF_QUESTIONS.length + MATCH_PAIRS.length + BOSS_QUESTIONS.length;
+
+function showResults(){
+  $('res-score').textContent = state.totalScore;
+  $('res-correct').textContent = `${state.totalCorrectAll}/${TOTAL_QUESTIONS}`;
+  $('res-best').textContent = state.bestStreak;
+
+  const cardsWrap = $('res-cards'); cardsWrap.innerHTML = '';
+  Object.keys(CARD_META).forEach(type=>{
+    const count = state.inventory[type]||0;
+    if(count>0){
+      const chip = document.createElement('span');
+      chip.className = 'lc';
+      chip.textContent = `${CARD_META[type].icon} x${count}`;
+      cardsWrap.appendChild(chip);
+    }
+  });
+
+  const ratio = state.totalCorrectAll / TOTAL_QUESTIONS;
+  const rank = getRankInfo(ratio);
+  $('rank-emoji').textContent = rank.emoji;
+  $('rank-name').textContent = rank.name;
+  $('res-msg').textContent = rank.msg;
+  showScreen('screen-results');
+  confettiBurst(ratio >= 0.7 ? 55 : 30);
+  saveResultToCloud(rank.name);
+}
+
+/* ---------- persistent scoreboard (Google Apps Script + Google Sheet backend) ---------- */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwweQKc0pDF4J2SrF3ywQQtfbFJW6_2x842luglsvX-SwXD-ZSf_6NlQW8WoHcggFra/exec';
+
+async function saveResultToCloud(rankName){
+  if(state.resultSaved) return; // avoid duplicate saves for the same playthrough
+  const statusEl = $('save-status');
+  statusEl.innerHTML = '<span class="spin"></span> กำลังบันทึกคะแนนลงทำเนียบ...';
+  statusEl.style.display = 'flex';
+  const params = new URLSearchParams({
+    action: 'save',
+    prefix: state.player.prefix || '',
+    firstName: state.player.firstName || 'ไม่ระบุชื่อ',
+    lastName: state.player.lastName || '',
+    klassRoom: state.player.klassRoom || 'ไม่ระบุชั้น',
+    number: state.player.number || '',
+    score: state.totalScore,
+    correct: state.totalCorrectAll,
+    total: TOTAL_QUESTIONS,
+    rank: rankName
+  });
+  try{
+    const res = await fetch(SCRIPT_URL + '?' + params.toString());
+    const data = await res.json();
+    if(data && data.success){
+      state.resultSaved = true;
+      statusEl.innerHTML = '✅ บันทึกคะแนนลงทำเนียบนักผจญภัยเรียบร้อยแล้ว';
+    } else {
+      statusEl.innerHTML = '⚠️ บันทึกคะแนนไม่สำเร็จ <span class="retry-link" id="btn-retry-save">ลองใหม่</span>';
+      bindRetrySave(rankName);
+    }
+  }catch(e){
+    statusEl.innerHTML = '⚠️ บันทึกคะแนนไม่สำเร็จ (เชื่อมต่อไม่ได้) <span class="retry-link" id="btn-retry-save">ลองใหม่</span>';
+    bindRetrySave(rankName);
+  }
+}
+function bindRetrySave(rankName){
+  const btn = $('btn-retry-save');
+  if(btn) btn.onclick = ()=> saveResultToCloud(rankName);
+}
+
+let latestBoardRecords = []; // cached deduped+sorted records for CSV export
+
+async function openBoard(){
+  showScreen('screen-board');
+  SFX.enterBoard();
+  await loadScoreboard();
+}
+function displayFullName(r){
+  if(r.firstName || r.lastName){
+    return ((r.prefix?r.prefix+' ':'') + (r.firstName||'') + ' ' + (r.lastName||'')).trim();
+  }
+  return r.name || 'ไม่ระบุชื่อ'; // backward compatibility with older saved records
+}
+function displayKlass(r){
+  if(r.klassRoom) return r.klassRoom + (r.number ? ' เลขที่ '+r.number : '');
+  return r.klass || ''; // backward compatibility
+}
+function studentKey(r){
+  const first = (r.firstName || r.name || '').trim().toLowerCase();
+  const last = (r.lastName || '').trim().toLowerCase();
+  const klass = (r.klassRoom || r.klass || '').trim().toLowerCase();
+  const num = (r.number || '').trim().toLowerCase();
+  return first+'|'+last+'|'+klass+'|'+num;
+}
+function dedupeBestScores(records){
+  const bestByStudent = new Map();
+  records.forEach(r=>{
+    const key = studentKey(r);
+    const existing = bestByStudent.get(key);
+    if(!existing || (r.score||0) > (existing.score||0) ||
+       ((r.score||0) === (existing.score||0) && (r.timestamp||0) > (existing.timestamp||0))){
+      bestByStudent.set(key, r);
+    }
+  });
+  return Array.from(bestByStudent.values());
+}
+async function loadScoreboard(){
+  const listEl = $('board-list');
+  listEl.innerHTML = '<div class="board-empty"><span class="spin" style="display:inline-block; vertical-align:middle;"></span> กำลังโหลดคะแนน...</div>';
+  $('board-total').textContent = 0;
+  try{
+    const res = await fetch(SCRIPT_URL + '?action=list');
+    const data = await res.json();
+    const rawRecords = (data && data.success && Array.isArray(data.rows)) ? data.rows : [];
+    if(rawRecords.length === 0){
+      listEl.innerHTML = '<div class="board-empty">ยังไม่มีใครบันทึกคะแนนไว้เลย 🌱<br>ลองเป็นคนแรกที่พิชิตหอคอยดูสิ!</div>';
+      latestBoardRecords = [];
+      return;
+    }
+    const deduped = dedupeBestScores(rawRecords);
+    deduped.sort((a,b)=> (b.score||0) - (a.score||0));
+    latestBoardRecords = deduped;
+    $('board-total').textContent = deduped.length;
+    renderBoard(deduped);
+  }catch(e){
+    listEl.innerHTML = '<div class="board-empty">โหลดคะแนนไม่สำเร็จ ลองกดปุ่ม 🔄 ด้านบนอีกครั้ง</div>';
+  }
+}
+function renderBoard(records){
+  const listEl = $('board-list');
+  if(records.length === 0){
+    listEl.innerHTML = '<div class="board-empty">ยังไม่มีใครบันทึกคะแนนไว้เลย 🌱</div>';
+    return;
+  }
+  listEl.innerHTML = '';
+  records.forEach((r, i)=>{
+    const rankPos = i+1;
+    const row = document.createElement('div');
+    row.className = 'board-item' + (rankPos===1?' top1':rankPos===2?' top2':rankPos===3?' top3':'');
+    const medal = rankPos===1?'🥇':rankPos===2?'🥈':rankPos===3?'🥉':rankPos;
+    row.innerHTML = `<div class="rk">${medal}</div>
+      <div class="binfo"><b>${escapeHtml(displayFullName(r))}</b><span>${escapeHtml(displayKlass(r))} · ${escapeHtml(r.rank||'')} · ถูก ${r.correct||0}/${r.total||TOTAL_QUESTIONS}</span></div>
+      <div class="bscore">${r.score||0}⭐</div>`;
+    listEl.appendChild(row);
+  });
+}
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+function csvEscape(val){
+  const s = String(val==null? '' : val);
+  if(/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+  return s;
+}
+function downloadLeaderboardCSV(){
+  if(!latestBoardRecords || latestBoardRecords.length === 0){
+    toast('ยังไม่มีคะแนนให้ดาวน์โหลดเลยนะ');
+    return;
+  }
+  const header = ['อันดับ','คำนำหน้า','ชื่อ','นามสกุล','ชั้น/ห้อง','เลขที่','คะแนนรวม','ตอบถูก','จากทั้งหมด','ตำแหน่ง','วันที่บันทึก'];
+  const rows = latestBoardRecords.map((r, i)=>{
+    const d = r.timestamp ? new Date(r.timestamp) : null;
+    const dateStr = d ? d.toLocaleDateString('th-TH', {year:'numeric', month:'2-digit', day:'2-digit'}) + ' ' + d.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) : '';
+    return [
+      i+1,
+      r.prefix || '',
+      r.firstName || (r.name || 'ไม่ระบุชื่อ'),
+      r.lastName || '',
+      r.klassRoom || (r.klass || ''),
+      r.number || '',
+      r.score||0, r.correct||0, r.total||TOTAL_QUESTIONS, r.rank||'', dateStr
+    ];
+  });
+  const csvLines = [header, ...rows].map(row => row.map(csvEscape).join(','));
+  const csvContent = '\uFEFF' + csvLines.join('\r\n'); // BOM so Thai text shows correctly in Excel
+  const blob = new Blob([csvContent], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const today = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `ทำเนียบนักผจญภัย_ตำนานนักล่าโวหาร_${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('📥 ดาวน์โหลดไฟล์คะแนนแล้ว เปิดได้ด้วย Excel หรือ Google Sheets');
+}
+$('btn-board-download').onclick = downloadLeaderboardCSV;
+
+$('btn-replay').onclick = ()=>{
+  state.totalScore=0; state.bestStreak=0; state.currentStreak=0; state.totalCorrectAll=0;
+  state.stageDone = {1:false,2:false,3:false,4:false};
+  state.inventory = {hint:2, fifty:1, time:1, heal:1, double:1};
+  state.cardsSeen = new Set();
+  state.resultSaved = false;
+  $('map-score').textContent = 0;
+  showScreen('screen-map'); updateMapNodes(); SFX.enterMap(); refreshAllBackpackBadges();
+};
+
+/* init */
+updateMapNodes();
+refreshAllBackpackBadges();
+</script>
+</body>
+</html>
